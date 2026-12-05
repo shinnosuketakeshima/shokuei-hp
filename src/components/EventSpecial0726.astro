@@ -16,9 +16,11 @@ import { ArrowLeft, ArrowRight, Calendar, MapPin, Users, Mail } from '@lucide/as
 
     <div class="lab-page__content">
 
+      <p class="event-ended">このイベントは終了しました（2026年7月26日開催）。以下は開催時の案内内容です。</p>
+
       <section class="lab-section event-overview" data-reveal>
         <div class="event-overview__card">
-          <div class="event-overview__badge">参加費 無料</div>
+          <div class="event-overview__badge event-overview__badge--ended">終了しました</div>
           <div class="event-overview__meta">
             <div class="event-overview__meta-item">
               <Calendar size={18} class="event-overview__icon" />
@@ -111,12 +113,11 @@ import { ArrowLeft, ArrowRight, Calendar, MapPin, Users, Mail } from '@lucide/as
       </section>
 
       <section class="lab-section" data-reveal style="--reveal-delay: 0.25s">
-        <h2 class="lab-section__title">参加のご案内</h2>
+        <h2 class="lab-section__title">お問い合わせ</h2>
         <div class="event-cta">
           <div class="event-cta__info">
-            <p class="event-cta__free">参加費：無料</p>
             <p class="lab-section__body">
-              事前登録をしていただくと当日がスムーズです。追加情報は学科公式インスタグラム（@jumonji_shokuei）でも随時発信しています。
+              このイベントの受付は終了しました。今後のイベント情報は学科公式インスタグラム（@jumonji_shokuei）で発信しています。
             </p>
           </div>
           <div class="event-cta__contact">
@@ -132,7 +133,7 @@ import { ArrowLeft, ArrowRight, Calendar, MapPin, Users, Mail } from '@lucide/as
       <section class="lab-section" data-reveal style="--reveal-delay: 0.3s">
         <div class="event-catch">
           <p class="lab-section__body">
-            前週7月19日には、前編イベント「企業や社会につなぐ『食べる学び』」も開催します。
+            前週7月19日には、前編イベント「企業や社会につなぐ『食べる学び』」も開催しました。
           </p>
           <a href="/event-0719" style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--forest); text-decoration: none; letter-spacing: 0.04em; border-bottom: 1px solid currentColor; padding-bottom: 2px;">
             7/19開催イベントの詳細を見る

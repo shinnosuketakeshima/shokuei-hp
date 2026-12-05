@@ -6420,3 +6420,17 @@ html.js [data-reveal].is-visible {
     margin-bottom: 24px;
   }
 }
+
+.event-ended {
+  margin-bottom: 40px;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--cream-alt);
+  color: var(--charcoal);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.8;
+  text-align: center;
+}
+.event-overview__badge--ended { background: var(--stone); }
