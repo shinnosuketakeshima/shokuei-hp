@@ -1,5 +1,14 @@
 export const STATIC_NEWS = [
   {
+    id: 'takeshima-prune',
+    date: '2026.11.26',
+    tag: 'メディア掲載',
+    type: 'report',
+    title: '竹嶋研究室の取り組みが「食品化学新聞」に掲載されました',
+    hook: 'カリフォルニアプルーンと味噌を組み合わせ、減塩に役立つ調味料の可能性を探る研究を紹介します。',
+    href: '/takeshima-prune-report',
+  },
+  {
     id: 'col5',
     date: '2026.9.13',
     tag: '学生コラム',

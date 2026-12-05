@@ -36,6 +36,7 @@ const routes = [
   { path: '/lab-kamiyama-report', changefreq: 'monthly', priority: '0.6' },
   { path: '/eiyo-app-report', changefreq: 'monthly', priority: '0.7' },
   { path: '/lab-takeshima-column', changefreq: 'monthly', priority: '0.6' },
+  { path: '/takeshima-prune-report', changefreq: 'monthly', priority: '0.7' },
   { path: '/faq', changefreq: 'monthly', priority: '0.7' },
   { path: '/sports-nutrition', changefreq: 'monthly', priority: '0.8' },
   { path: '/kotosupport', changefreq: 'monthly', priority: '0.8' },

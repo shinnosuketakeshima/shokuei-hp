@@ -1,0 +1,76 @@
+---
+import { ArrowLeft, ExternalLink } from '@lucide/astro'
+
+const PRESS_URL = 'https://www.jumonji-u.ac.jp/outline/press/houdou/press_2026/#9eed454f'
+---
+
+<div class="lab-page">
+  <div class="container">
+
+    <div data-reveal="left">
+      <a href="/lab-takeshima" class="lab-page__back-link">
+        <ArrowLeft size={16} />
+        <span>竹嶋研究室に戻る</span>
+      </a>
+    </div>
+
+    <div class="lab-page__header" data-reveal style="--reveal-delay: 0.1s">
+      <p class="lab-page__eyebrow">メディア掲載</p>
+      <h1 class="lab-page__title">
+        竹嶋研究室の研究が<br />
+        「食品化学新聞」に掲載されました
+      </h1>
+      <p class="lab-page__subtitle">プルーンと味噌で、減塩に役立つ調味料を探る</p>
+    </div>
+
+    <div class="lab-page__content">
+
+      <section class="lab-section" data-reveal>
+        <p class="lab-section__body">
+          2026年11月26日付の「食品化学新聞」の特集「カリフォルニアプルーンの新たな魅力を探る」で、
+          食物栄養学科の<strong>竹嶋伸之輔教授</strong>（解剖生理学担当）へのインタビューが、研究室の写真とともに掲載されました。
+          大学の研究の視点から、プルーンの使い道を考える内容です。
+        </p>
+        <p class="lab-section__body">
+          <a href={PRESS_URL} class="button button--outline" target="_blank" rel="noopener noreferrer">
+            大学公式サイトの掲載情報を見る <ExternalLink size={14} aria-hidden="true" />
+          </a>
+        </p>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">研究の着眼点</h2>
+        <p class="lab-section__body">
+          プルーンは酸味と甘みのバランスがよく、食物繊維、カリウム、ポリフェノールを含む果実です。
+          竹嶋研究室が注目しているのは、発酵調味料との組み合わせです。
+          インタビューでは、酸味やうま味があると塩を控えても物足りなさを感じにくくなるという考えから、
+          減塩に役立つ調味料にできないかという狙いが語られています。
+          日々の料理に使いやすい形になれば、プルーンを食べる機会も広がります。
+        </p>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">いま進めている取り組み</h2>
+        <p class="lab-section__body">
+          研究室では、味噌とプルーンを組み合わせ、香りやpHなどが時間とともにどう変わるかを調べています。
+          果実の香りが味噌のうま味と調和し、新しい風味が生まれることを期待しています。
+          実験の進め方は、今後の結果に応じて変わる可能性があります。
+        </p>
+        <p class="lab-section__body">
+          なお、現時点で効果や栄養面の優位性が確認されたわけではありません。
+          これから比較や成分の分析を通して確かめていきます。
+        </p>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">2027年5月、展示会で紹介する予定です</h2>
+        <p class="lab-section__body">
+          2027年5月19日から21日まで東京ビッグサイトで開催される「ifia／HFE JAPAN」では、
+          十文字学園女子大学人間生活学部との共同特別企画「目指せ！New Products」が予定されています。
+          カリフォルニアプルーンを使った新しいレシピの開発に取り組んでおり、会場では完成品の試食も予定されています。
+        </p>
+      </section>
+
+    </div>
+  </div>
+</div>
