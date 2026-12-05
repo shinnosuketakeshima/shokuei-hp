@@ -1,5 +1,5 @@
 ---
-import { ChevronDown } from '@lucide/astro'
+import { ArrowUpRight, ChevronDown } from '@lucide/astro'
 import { AUDIENCES } from '../data/audiences.js'
 
 const MENU_CATEGORIES = [
@@ -17,7 +17,7 @@ const MENU_CATEGORIES = [
   },
 ]
 
-const isHome = Astro.url.pathname === '/'
+const isHome = ['', '/', '/index'].includes(Astro.url.pathname.replace(/\.html$/, ''))
 ---
 
 <header class={`header${isHome ? ' header--on-hero' : ''}`} data-home={String(isHome)}>
@@ -93,7 +93,7 @@ const isHome = Astro.url.pathname === '/'
         target="_blank"
         rel="noopener noreferrer"
       >
-        学科公式HP ↗
+        学科公式HP <ArrowUpRight size={12} aria-hidden="true" style="display:inline;vertical-align:-1px" />
       </a>
 
       <a
