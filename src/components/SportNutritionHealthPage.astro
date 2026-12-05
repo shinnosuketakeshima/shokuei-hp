@@ -12,9 +12,9 @@ import {
 } from '@lucide/astro'
 
 const ENGAGEMENT_CARDS = [
-  { icon: Dumbbell, dept: '健康運動コース', title: 'スポーツをする人のための栄養について学ぶ', body: '健康運動コースの必修・選択科目として、「スポーツ実技・指導法」「生涯スポーツ指導演習」など運動指導に必要な実技科目と並行して、スポーツ栄養学や運動生理学を習得。運動プログラムの設計と栄養アセスメント・食事調査を統合的に学び、栄養士＋αの知識と技術を身につけます。', accent: 'var(--terracotta)' },
+  { icon: Dumbbell, dept: '健康運動コース', title: 'スポーツをする人のための栄養について学ぶ', body: '健康運動コースの必修・選択科目として、「スポーツ実技・指導法」「生涯スポーツ指導演習」など運動指導に必要な実技科目と並行して、スポーツ栄養学や運動生理学を習得。運動プログラムの設計と栄養アセスメント・食事調査を統合的に学び、栄養士＋αの知識と技術を身につけます。', accent: 'var(--terracotta-dark)' },
   { icon: Award, dept: '4年制栄養士課程の利点', title: '幅広い選択肢を活かしてスポーツ栄養を深掘り', body: '食物栄養学科の管理栄養士養成課程とは異なり、4年制栄養士課程である健康栄養学科では、必修科目の枠に縛られず、自分の興味に応じて専門科目を選択できます。スポーツ栄養、運動生理学、コーチング論など、スポーツと栄養に関わる科目を深く掘り下げる自由度があります。', accent: 'var(--forest)' },
-  { icon: Heart, dept: '実践的な学び', title: '学校現場・スポーツ現場での栄養指導を実践', body: '本学の強豪女子サッカー部と同じキャンパスで学ぶことで、実際のアスリートとのかかわりの中で、現場で必要とされる栄養知識を身につけることができます。在学中から「栄養士としてスポーツ現場をサポートする」実務経験を積み上げることが、他大学にはない強みです。', accent: 'var(--terracotta)' },
+  { icon: Heart, dept: '実践的な学び', title: '学校現場・スポーツ現場での栄養指導を実践', body: '本学の強豪女子サッカー部と同じキャンパスで学ぶことで、実際のアスリートとのかかわりの中で、現場で必要とされる栄養知識を身につけることができます。在学中から「栄養士としてスポーツ現場をサポートする」実務経験を積み上げることが、他大学にはない強みです。', accent: 'var(--terracotta-dark)' },
 ]
 
 const FACULTY = [
@@ -49,7 +49,7 @@ const HEALTH_SPORT_TEACHERS = [
 
 const ROUTES = [
   {
-    color: 'var(--terracotta)', dept: '健康運動コース → スポーツ現場ルート', title: 'スポーツ栄養の専門家として現場へ',
+    color: 'var(--terracotta-dark)', dept: '健康運動コース → スポーツ現場ルート', title: 'スポーツ栄養の専門家として現場へ',
     steps: [
       { label: '健康運動コースに進学', note: 'スポーツをする人のための栄養を学ぶコース選択' },
       { label: '学科内スポーツ関連科目を履修', note: 'スポーツ栄養学・運動生理学・コーチング論を並行履修' },
@@ -82,10 +82,10 @@ const ROUTES = [
 ]
 
 const CAREER_CARDS = [
-  { icon: Heart, field: '医療機関・病院', examples: 'IMSグループ、埼玉医科大学病院、東京慈恵会医科大学附属病院 等', synergy: 'スポーツ整形外科・リハビリ科での「メディカルスポーツ栄養士」として、術後復帰やアスリートの機能回復を医学と栄養の両面からサポート。', color: 'var(--terracotta)' },
+  { icon: Heart, field: '医療機関・病院', examples: 'IMSグループ、埼玉医科大学病院、東京慈恵会医科大学附属病院 等', synergy: 'スポーツ整形外科・リハビリ科での「メディカルスポーツ栄養士」として、術後復帰やアスリートの機能回復を医学と栄養の両面からサポート。', color: 'var(--terracotta-dark)' },
   { icon: Zap, field: 'スポーツ・フィットネス産業', examples: 'アシックスジャパン、コナミスポーツ、東急スポーツオアシス、ルネサンス 等', synergy: '生化学・栄養評価に基づいた個別カウンセリングができる高付加価値人材として、スポーツ・健康産業の第一線で活躍。', color: 'var(--forest)' },
   { icon: Building2, field: '学校・スポーツ教育現場', examples: '栄養教諭（さいたま市・清瀬市 等）、学校給食管理、部活動への栄養支援 等', synergy: '体育教員と連携しながら、運動部の選手へのコンディショニング指導や食育を推進。スポーツ栄養の知識は、教育現場でこそ日常的に活きる専門性です。', color: 'var(--forest)' },
-  { icon: FlaskConical, field: '食品・ヘルスケア開発', examples: 'キユーピー醸造、グルメデリカ、プライムデリカ、紀文食品 等', synergy: 'スポーツパフォーマンス向上・疲労回復を目的とした機能性食品・栄養補助食品の企画開発をエビデンスに基づき主導。', color: 'var(--terracotta)' },
+  { icon: FlaskConical, field: '食品・ヘルスケア開発', examples: 'キユーピー醸造、グルメデリカ、プライムデリカ、紀文食品 等', synergy: 'スポーツパフォーマンス向上・疲労回復を目的とした機能性食品・栄養補助食品の企画開発をエビデンスに基づき主導。', color: 'var(--terracotta-dark)' },
 ]
 
 const COURSES = [
@@ -131,7 +131,7 @@ const delayFor = (i: number, step = 0.08) => String(Math.min(Math.round((i * ste
 
       <section class="lab-story-feature lab-story-feature--terracotta" data-reveal>
         <span class="lab-story-feature__label">
-          <Sparkles size={12} /> 健康運動コースとスポーツ栄養
+          健康運動コースとスポーツ栄養
         </span>
         <h2 class="lab-story-feature__title">
           スポーツをする人のための栄養を学び、<br />

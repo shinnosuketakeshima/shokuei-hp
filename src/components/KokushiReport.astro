@@ -1,5 +1,5 @@
 ---
-import { ArrowLeft, ArrowRight } from '@lucide/astro'
+import { ArrowLeft, ArrowRight, Link2, Sprout, TrendingUp } from '@lucide/astro'
 import RelatedReading from './RelatedReading.astro'
 
 const changeList = [
@@ -27,9 +27,9 @@ const causeCards = [
 ]
 
 const wgPillars = [
-  { icon: '📊', label: '傾向を読む', desc: '毎年の試験データを全教員で分析し、出題の変化をいち早く授業に反映する' },
-  { icon: '🔗', label: '先生同士でつながる', desc: '科目の担当者どうしが情報を共有し、授業と国試対策がバラバラにならないようにする' },
-  { icon: '🌱', label: '1年生から積み上げる', desc: '「4年生になって急いで対策を始める」ではなく、入学直後から国試につながるよう学びを設計する' },
+  { Icon: TrendingUp, label: '傾向を読む', desc: '毎年の試験データを全教員で分析し、出題の変化をいち早く授業に反映する' },
+  { Icon: Link2, label: '先生同士でつながる', desc: '科目の担当者どうしが情報を共有し、授業と国試対策がバラバラにならないようにする' },
+  { Icon: Sprout, label: '1年生から積み上げる', desc: '「4年生になって急いで対策を始める」ではなく、入学直後から国試につながるよう学びを設計する' },
 ]
 
 const measures = [
@@ -181,7 +181,7 @@ const studentCards = [
         <div class="kr-wg-pillars">
           {wgPillars.map((p, i) => (
             <div class="kr-wg-pillar" data-reveal style={`--reveal-delay: ${0.1 + i * 0.1}s`}>
-              <span class="kr-wg-pillar__icon">{p.icon}</span>
+              <span class="kr-wg-pillar__icon"><p.Icon size={28} aria-hidden="true" /></span>
               <span class="kr-wg-pillar__label">{p.label}</span>
               <span class="kr-wg-pillar__desc">{p.desc}</span>
             </div>

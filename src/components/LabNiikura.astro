@@ -1,7 +1,6 @@
 ---
 import {
   ArrowLeft,
-  Sparkles,
   Microscope,
   Brain,
   Database,
@@ -47,7 +46,7 @@ const GUT_HEALTH_COLS = [
   },
   {
     label: '腸内細菌が乱れた状態（ディスバイオーシス）',
-    color: 'var(--terracotta)',
+    color: 'var(--terracotta-dark)',
     points: ['炎症性腸疾患・大腸ガンのリスク上昇', 'ピロリ菌除菌後の胃ガン発症リスク残存', '免疫機能の低下', '代謝異常・肥満との関連'],
   },
 ]
@@ -116,9 +115,6 @@ const PUBLICATION_SECTIONS = [
     <div class="lab-page__content">
       {/* ===== Feature Story Hero ===== */}
       <section class="lab-story-feature" data-reveal>
-        <span class="lab-story-feature__label">
-          <Sparkles size={12} /> FEATURE STORY
-        </span>
         <h2 class="lab-story-feature__title">
           医療×AI×腸内細菌。<br />
           データサイエンスで<br />
@@ -182,7 +178,7 @@ const PUBLICATION_SECTIONS = [
               <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px">
                 {col.points.map((item) => (
                   <li style="font-size: 13px; line-height: 1.7; color: var(--charcoal); padding-left: 14px; position: relative">
-                    <span style={`position: absolute; left: 0; color: ${col.color}`}>▶</span>
+                    <span aria-hidden="true" style={`position: absolute; left: 0; top: 0.7em; width: 5px; height: 5px; border-radius: 50%; background: ${col.color}`}></span>
                     {item}
                   </li>
                 ))}
@@ -190,7 +186,7 @@ const PUBLICATION_SECTIONS = [
             </div>
           ))}
         </div>
-        <p style="margin-top: 16px; font-size: 13px; color: var(--forest); font-style: italic; text-align: center">
+        <p style="margin-top: 16px; font-size: 13px; color: var(--forest); text-align: center">
           新倉研究室の研究は、腸内細菌と「食・病気・予防」の関係を科学的に解明することを目指しています。
         </p>
       </section>
@@ -220,7 +216,7 @@ const PUBLICATION_SECTIONS = [
 
       {/* ===== こんな人に向いています ===== */}
       <section class="lab-section" data-reveal>
-        <div style="background: linear-gradient(135deg, var(--cream) 0%, #eef4f0 100%); border-radius: 16px; padding: 32px; border-left: 4px solid var(--forest)">
+        <div style="background: var(--cream); border-radius: 16px; padding: 32px; border-left: 4px solid var(--forest)">
           <p style="font-weight: 700; color: var(--forest); font-size: 15px; margin-bottom: 16px; letter-spacing: 0.05em">
             こんな人に向いています
           </p>
@@ -306,14 +302,14 @@ const PUBLICATION_SECTIONS = [
       {/* ===== Researcher Records（折りたたみ） ===== */}
       <section class="lab-section" data-reveal>
         <div class="lab-data-archive">
-          <h2 class="lab-data-archive__title">Researcher Records</h2>
+          <h2 class="lab-data-archive__title">研究業績・経歴</h2>
           <details>
             <summary style="cursor: pointer; font-size: 13px; color: var(--stone); margin-bottom: 16px; user-select: none">
               主要論文・学術業績を表示する
             </summary>
             {PUBLICATION_SECTIONS.map((section) => (
               <div style="margin-bottom: 24px">
-                <p style="font-size: 11px; font-weight: 700; color: var(--terracotta); letter-spacing: 0.1em; margin-bottom: 10px; text-transform: uppercase">
+                <p style="font-size: 11px; font-weight: 700; color: var(--terracotta-dark); margin-bottom: 10px">
                   {section.label}
                 </p>
                 <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px">
@@ -352,7 +348,7 @@ const PUBLICATION_SECTIONS = [
       <section class="lab-section" data-reveal>
         <div style="background: var(--cream); border-radius: 16px; padding: 32px; border: 1px solid rgba(0,0,0,0.06)">
           <h2 style="font-size: 18px; font-weight: 700; color: var(--charcoal); margin-bottom: 8px; font-family: var(--font-sans)">
-            Contact &amp; Academic Links
+            連絡先・研究者リンク
           </h2>
           <p style="font-size: 13px; color: var(--stone); margin-bottom: 24px">
             十文字学園女子大学 人間生活学部 食物栄養学科

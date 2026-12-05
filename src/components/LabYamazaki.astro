@@ -1,7 +1,6 @@
 ---
 import {
   ArrowLeft,
-  Sparkles,
   ShieldCheck,
   FlaskConical,
   Microscope,
@@ -28,7 +27,7 @@ const RESEARCH_THEMES = [
 const TOKUHO_COLS = [
   {
     label: '特定保健用食品（トクホ）',
-    color: 'var(--terracotta)',
+    color: 'var(--terracotta-dark)',
     points: [
       '消費者庁が個別審査・許可',
       '科学的根拠を国が審査',
@@ -137,9 +136,6 @@ const PUBLICATION_SECTIONS = [
 
       {/* ===== Feature Story Hero ===== */}
       <section class="lab-story-feature" data-reveal>
-        <span class="lab-story-feature__label">
-          <Sparkles size={12} /> FEATURE STORY
-        </span>
         <h2 class="lab-story-feature__title">
           そのサプリ、本当に安全？<br />
           「健康食品」を科学の眼で守る、<br />
@@ -326,14 +322,14 @@ const PUBLICATION_SECTIONS = [
       {/* ===== Researcher Records（折りたたみ） ===== */}
       <section class="lab-section" data-reveal>
         <div class="lab-data-archive">
-          <h2 class="lab-data-archive__title">Researcher Records</h2>
+          <h2 class="lab-data-archive__title">研究業績・経歴</h2>
           <details>
             <summary style="cursor: pointer; font-size: 13px; color: var(--stone); margin-bottom: 16px; user-select: none">
               主要論文・学術業績を表示する
             </summary>
             {PUBLICATION_SECTIONS.map((section) => (
               <div style="margin-bottom: 24px">
-                <p style="font-size: 11px; font-weight: 700; color: var(--terracotta-dark, var(--terracotta)); letter-spacing: 0.1em; margin-bottom: 10px; text-transform: uppercase">
+                <p style="font-size: 11px; font-weight: 700; color: var(--terracotta-dark, var(--terracotta)); margin-bottom: 10px">
                   {section.label}
                 </p>
                 <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px">

@@ -65,7 +65,7 @@ const RESEARCHER_INFO = [
 
     {/* Hero Section */}
     <div class="lab-page__header" data-reveal style="--reveal-delay: 0.1s">
-      <p class="lab-page__eyebrow">Public Health Nutrition</p>
+      <p class="lab-page__eyebrow">公衆栄養学</p>
       <h1 class="lab-page__title">地域の「健康」をデザインする。<br />こども食堂から自衛隊まで、食と栄養で社会を動かす。</h1>
       <p class="lab-page__subtitle">
         病院や施設の中だけが、管理栄養士の活躍の場ではありません。古明地研究室では、地域のこども食堂や防災イベント、さらには自衛隊の駐屯地まで飛び出して、街の人々の健康を支える「公衆栄養」を実践しています。
@@ -100,7 +100,7 @@ const RESEARCHER_INFO = [
               <div class="lab-section__card" data-reveal="scale" style={`--reveal-delay: ${i * 0.1}s; grid-column: span 1`}>
                 <div style="margin-bottom: 12px"><Icon class="text-terracotta" size={28} /></div>
                 <h3>{card.title}</h3>
-                <p style="font-size: 0.95em; color: var(--terracotta); font-weight: 500; margin-bottom: 8px">
+                <p style="font-size: 0.95em; color: var(--terracotta-dark); font-weight: 500; margin-bottom: 8px">
                   {card.subtitle}
                 </p>
                 <p class="lab-section__body">{card.body}</p>
@@ -121,7 +121,7 @@ const RESEARCHER_INFO = [
           {SCHEDULE.map((item, i) => (
             <div data-reveal="left" style={`--reveal-delay: ${i * 0.1}s; display: flex; gap: 20px; margin-bottom: 24px; padding-left: 20px; border-left: 3px solid var(--terracotta); position: relative`}>
               <div style="min-width: 80px">
-                <p style="font-size: 1.1em; font-weight: 700; color: var(--terracotta); margin-bottom: 4px">
+                <p style="font-size: 1.1em; font-weight: 700; color: var(--terracotta-dark); margin-bottom: 4px">
                   {item.month}
                 </p>
               </div>
@@ -160,7 +160,7 @@ const RESEARCHER_INFO = [
       </section>
 
       {/* Message Section */}
-      <section class="lab-section" data-reveal style="background-color: rgba(238, 119, 82, 0.08); padding: 28px; border-radius: 12px; border-left: 4px solid var(--terracotta)">
+      <section class="lab-section" data-reveal style="background-color: var(--terracotta-10); padding: 28px; border-radius: 12px; border-left: 4px solid var(--terracotta)">
         <h2 class="lab-section__title">先生からのメッセージ</h2>
         <p class="lab-section__body">
           疑問を見つけ、その実態を把握し、課題を整理して、実践・評価・改善を繰り返す——
@@ -171,7 +171,7 @@ const RESEARCHER_INFO = [
           大切なのは「自分で考え、まとめる」こと。
           テーマは皆さんと相談しながら決めていきます。
         </p>
-        <p class="lab-section__body" style="font-size: 1.05em; font-weight: 500; color: var(--terracotta)">
+        <p class="lab-section__body" style="font-size: 1.05em; font-weight: 500; color: var(--terracotta-dark)">
           地域保健・医療・福祉、ヒューマンサービス、社会全体への関心——
           そんな気持ちを持っている方と一緒に学べることを楽しみにしています。
         </p>
@@ -179,11 +179,11 @@ const RESEARCHER_INFO = [
 
       {/* Researcher Information (Bottom) */}
       <section class="lab-section" data-reveal>
-        <h2 class="lab-section__title">Researcher Information</h2>
+        <h2 class="lab-section__title">研究者情報</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-top: 16px">
           {RESEARCHER_INFO.map((section, i) => (
             <div data-reveal style={`--reveal-delay: ${i * 0.1}s; padding: 16px; background-color: #f9f7f4; border-radius: 8px; border-left: 3px solid var(--terracotta)`}>
-              <p style="font-size: 0.9em; font-weight: 600; color: var(--terracotta); margin-bottom: 8px">
+              <p style="font-size: 0.9em; font-weight: 600; color: var(--terracotta-dark); margin-bottom: 8px">
                 {section.label}
               </p>
               <ul style="margin: 0; padding-left: 20px; line-height: 1.6; font-size: 0.95em">

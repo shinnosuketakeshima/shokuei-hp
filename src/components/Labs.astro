@@ -93,12 +93,14 @@ const LAB_STORIES = [
     href: '/lab-okamoto',
   },
 ]
+const { standalone = false } = Astro.props
+const TitleTag = standalone ? 'h1' : 'h2'
 ---
 
 <section class="section labs-portal" id="labs">
   <div class="container">
     <div class="section__header" data-reveal>
-      <h2 class="section__title">12の研究室ストーリー</h2>
+      <TitleTag class="section__title">12の研究室ストーリー</TitleTag>
       <p class="labs-portal__lead">
         教員プロフィールや研究業績の一覧ではなく、ゼミごとの「物語」から入れます。気になるテーマを選んで、詳細ページへ。
       </p>

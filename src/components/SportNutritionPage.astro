@@ -25,7 +25,7 @@ const ENGAGEMENT_CARDS = [
     dept: '副指導教員制度',
     title: '健康栄養学科の専門教員のゼミで、スポーツを学ぶ',
     body: '食物栄養学科に在籍したまま、副指導教員制度を活用することで、健康栄養学科のスポーツ専門教員のゼミ活動に参加できます。公認スポーツ栄養士や運動生理学の専門家から直接指導を受ける機会が、在学中に広がります。',
-    accent: 'var(--terracotta)',
+    accent: 'var(--terracotta-dark)',
   },
   {
     icon: Dumbbell,
@@ -99,7 +99,7 @@ const ROUTES = [
     ],
   },
   {
-    color: 'var(--terracotta)', dept: '健康栄養学科', title: 'スポーツ栄養の専門家として',
+    color: 'var(--terracotta-dark)', dept: '健康栄養学科', title: 'スポーツ栄養の専門家として',
     steps: [
       { label: '健康栄養学科に入学', note: 'スポーツ栄養を軸に栄養士・管理栄養士を目指す' },
       { label: '必修科目でスポーツ栄養の第一線を学ぶ', note: '公認スポーツ栄養士の資格を持つ教員から直接指導を受ける' },
@@ -151,10 +151,10 @@ const COURSES = [
 ]
 
 const CAREER_CARDS = [
-  { icon: Heart, field: '医療機関・病院', examples: 'IMSグループ、埼玉医科大学病院、東京慈恵会医科大学附属病院 等', synergy: 'スポーツ整形外科・リハビリ科での「メディカルスポーツ管理栄養士」として、術後復帰やアスリートの機能回復を医学と栄養の両面からサポート。', color: 'var(--terracotta)' },
+  { icon: Heart, field: '医療機関・病院', examples: 'IMSグループ、埼玉医科大学病院、東京慈恵会医科大学附属病院 等', synergy: 'スポーツ整形外科・リハビリ科での「メディカルスポーツ管理栄養士」として、術後復帰やアスリートの機能回復を医学と栄養の両面からサポート。', color: 'var(--terracotta-dark)' },
   { icon: Zap, field: 'スポーツ・フィットネス産業', examples: 'アシックスジャパン、コナミスポーツ、東急スポーツオアシス、ルネサンス 等', synergy: '生化学・栄養評価に基づいた個別カウンセリングができる高付加価値人材として、スポーツ・健康産業の第一線で活躍。', color: 'var(--forest)' },
   { icon: Building2, field: '学校・スポーツ教育現場', examples: '栄養教諭（さいたま市・清瀬市 等）、学校給食管理、部活動への栄養支援 等', synergy: '体育教員と連携しながら、運動部の選手へのコンディショニング指導や食育を推進。スポーツ栄養の知識は、教育現場でこそ日常的に活きる専門性です。', color: 'var(--forest)' },
-  { icon: FlaskConical, field: '食品・ヘルスケア開発', examples: 'キユーピー醸造、グルメデリカ、プライムデリカ、紀文食品 等', synergy: 'スポーツパフォーマンス向上・疲労回復を目的とした機能性食品・栄養補助食品の企画開発をエビデンスに基づき主導。', color: 'var(--terracotta)' },
+  { icon: FlaskConical, field: '食品・ヘルスケア開発', examples: 'キユーピー醸造、グルメデリカ、プライムデリカ、紀文食品 等', synergy: 'スポーツパフォーマンス向上・疲労回復を目的とした機能性食品・栄養補助食品の企画開発をエビデンスに基づき主導。', color: 'var(--terracotta-dark)' },
 ]
 
 const delayFor = (i: number, step = 0.08) => String(Math.min(Math.round((i * step) / 0.1), 6))
@@ -179,7 +179,7 @@ const delayFor = (i: number, step = 0.08) => String(Math.min(Math.round((i * ste
 
       <section class="lab-story-feature lab-story-feature--forest" data-reveal>
         <span class="lab-story-feature__label">
-          <Sparkles size={12} /> あなたのペースに合わせた学び
+          あなたのペースに合わせた学び
         </span>
         <h2 class="lab-story-feature__title">
           あなたのペースに合ったスポーツ栄養の学びが待っています
@@ -204,7 +204,7 @@ const delayFor = (i: number, step = 0.08) => String(Math.min(Math.round((i * ste
 
       <section class="lab-story-feature lab-story-feature--terracotta" data-reveal>
         <span class="lab-story-feature__label">
-          <Sparkles size={12} /> 本学独自の強み
+          本学独自の強み
         </span>
         <h2 class="lab-story-feature__title">
           <em>学校現場こそ</em>、<br />
