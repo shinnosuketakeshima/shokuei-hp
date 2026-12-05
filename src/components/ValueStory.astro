@@ -3,7 +3,6 @@ import { ArrowRight, BookOpen, Heart, HeartHandshake } from '@lucide/astro'
 
 const BLOCKS = [
   {
-    number: '01',
     icon: BookOpen,
     heading: '自分の中に、専門を持つ。',
     lead: '「これは私の専門です」と言えるものを。',
@@ -12,7 +11,6 @@ const BLOCKS = [
     href: '/how-to-become',
   },
   {
-    number: '02',
     icon: Heart,
     heading: 'つまずいても、前に進める。',
     lead: '最初から、全部できなくていい。',
@@ -21,7 +19,6 @@ const BLOCKS = [
     href: '/support',
   },
   {
-    number: '03',
     icon: HeartHandshake,
     heading: '学んだ力で、誰かを支える。',
     lead: '食と栄養には、人の人生を少し良くする力がある。',
@@ -41,17 +38,16 @@ const BLOCKS = [
         return (
           <div class="flex flex-col gap-4" data-reveal style={`--reveal-delay: ${i * 0.1}s`}>
             <div class="flex items-center gap-4">
-              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#A87878]/10 text-[#A87878]">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--terracotta-dark)]/10 text-[var(--terracotta-dark)]">
                 <Icon size={22} aria-hidden="true" />
               </span>
-              <span class="font-serif text-[13px] font-medium tracking-[0.2em] text-[#A87878]">{b.number}</span>
             </div>
             <h3 class="font-serif text-[clamp(20px,2.6vw,28px)] font-bold leading-snug text-[#4A3F3F]">{b.heading}</h3>
             <p class="text-[15px] font-medium leading-[1.9] text-[#4A3F3F]/90">{b.lead}</p>
             <p class="text-[13px] font-light leading-[1.9] text-[#4A3F3F]/75">{b.body}</p>
             <a
               href={b.href}
-              class="group mt-1 inline-flex w-fit items-center gap-1.5 text-[13px] font-medium text-[#A87878] transition-colors hover:text-[#7a5555]"
+              class="group mt-1 inline-flex w-fit items-center gap-1.5 text-[13px] font-medium text-[var(--terracotta-dark)] transition-colors hover:text-[var(--terracotta-hover)]"
             >
               {b.ctaLabel}
               <ArrowRight size={14} class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />

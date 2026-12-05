@@ -39,7 +39,7 @@ const TitleTag = summary ? 'h2' : 'h1'
 <section class="features" id="features">
   <div class="container">
     <div class="features__header" data-reveal>
-      <p class="eyebrow">学科の特色 / Features</p>
+      <p class="eyebrow">学科の特色</p>
       <TitleTag class="section-title">
         食物栄養学科が選ばれる<br />
         3つの理由
@@ -52,9 +52,7 @@ const TitleTag = summary ? 'h2' : 'h1'
       const Icon = f.icon
       return (
         <article class="feature-card" data-reveal style={`--reveal-delay: ${i * 0.15}s`}>
-          <span class="feature-card__ghost">{f.num}</span>
           <div class="feature-card__icon"><Icon size={20} /></div>
-          <p class="feature-card__num">{f.num}</p>
           <h3 class="feature-card__title">{f.title}</h3>
           {!summary && (
             <>

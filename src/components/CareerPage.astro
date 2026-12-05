@@ -50,7 +50,7 @@ function HBarHtml(label: string, count: number, total: number, accent: string) {
   <section style="padding: 80px 0; background: var(--cream, #faf8f3);">
     <div class="container">
       <div style="text-align: center; margin-bottom: 56px;" data-reveal>
-        <p class="eyebrow">Numbers</p>
+        <p class="eyebrow">数字</p>
         <h2 style="font-size: 28px; letter-spacing: 0.04em; margin-top: 8px;">
           数字で見る、卒業後のリアル
         </h2>
@@ -85,7 +85,7 @@ function HBarHtml(label: string, count: number, total: number, accent: string) {
   <section style="padding: 80px 0;">
     <div class="container">
       <div style="margin-bottom: 40px;" data-reveal>
-        <p class="eyebrow">Breakdown</p>
+        <p class="eyebrow">内訳</p>
         <h2 style="font-size: 24px; letter-spacing: 0.04em; margin-top: 8px;">進路の構成</h2>
         <p style="font-size: 13px; color: var(--stone); margin-top: 14px; line-height: 1.9; max-width: 640px;">
           「管理栄養士」だけが進路ではありません。
@@ -96,17 +96,17 @@ function HBarHtml(label: string, count: number, total: number, accent: string) {
 
       <div style="margin-bottom: 64px; max-width: 900px;" data-reveal>
         <div style="display: flex; height: 54px; border-radius: 4px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
-          <div style={`width: ${(NUTRITION / TOTAL) * 100}%; background: var(--moss, #6b7d52); display: flex; align-items: center; padding-left: 18px; color: #fff; font-size: 12px; letter-spacing: 0.04em; white-space: nowrap;`}>
+          <div style={`width: ${(NUTRITION / TOTAL) * 100}%; background: var(--forest); display: flex; align-items: center; padding-left: 18px; color: #fff; font-size: 12px; letter-spacing: 0.04em; white-space: nowrap;`}>
             栄養士・管理栄養士 {Math.round((NUTRITION / TOTAL) * 100)}%
           </div>
-          <div style={`width: ${(GENERAL / TOTAL) * 100}%; background: var(--terracotta, #b87654); display: flex; align-items: center; padding-left: 14px; color: #fff; font-size: 12px; letter-spacing: 0.04em; white-space: nowrap; overflow: hidden;`}>
+          <div style={`width: ${(GENERAL / TOTAL) * 100}%; background: var(--terracotta-dark); display: flex; align-items: center; padding-left: 14px; color: #fff; font-size: 12px; letter-spacing: 0.04em; white-space: nowrap; overflow: hidden;`}>
             一般職 {Math.round((GENERAL / TOTAL) * 100)}%
           </div>
-          <div style={`width: ${(OTHER / TOTAL) * 100}%; background: rgba(0,0,0,0.18); display: flex; align-items: center; padding-left: 10px; color: #fff; font-size: 11px; letter-spacing: 0.04em; white-space: nowrap; overflow: hidden;`}>
+          <div style={`width: ${(OTHER / TOTAL) * 100}%; background: var(--stone); display: flex; align-items: center; padding-left: 10px; color: #fff; font-size: 11px; letter-spacing: 0.04em; white-space: nowrap; overflow: hidden;`}>
             進学等 {OTHER}
           </div>
         </div>
-        <p style="font-size: 11px; color: var(--stone); margin-top: 12px; opacity: 0.75;">
+        <p style="font-size: 11px; color: var(--stone); margin-top: 12px;">
           ※ 一般職には、栄養の知識を活かして食品メーカーや小売・医療事務などに就いた卒業生を含みます。
         </p>
       </div>
@@ -115,7 +115,7 @@ function HBarHtml(label: string, count: number, total: number, accent: string) {
         <div data-reveal>
           <h3 style="font-size: 13px; letter-spacing: 0.08em; color: var(--stone); margin-bottom: 24px; font-weight: 500;">業種別の人数</h3>
           {BREAKDOWN.map((b, i) => {
-            const h = HBarHtml(b.name, b.count, TOTAL, i < 4 ? 'var(--moss, #6b7d52)' : 'var(--terracotta, #b87654)')
+            const h = HBarHtml(b.name, b.count, TOTAL, i < 4 ? 'var(--forest)' : 'var(--terracotta, #b87654)')
             return (
               <div style="margin-bottom: 14px;">
                 <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-size: 13px;">
@@ -133,7 +133,7 @@ function HBarHtml(label: string, count: number, total: number, accent: string) {
         <div data-reveal>
           <h3 style="font-size: 13px; letter-spacing: 0.08em; color: var(--stone); margin-bottom: 24px; font-weight: 500;">勤務地の分布</h3>
           {REGIONS.map((r) => {
-            const h = HBarHtml(r.name, r.count, REGION_TOTAL, 'var(--moss, #6b7d52)')
+            const h = HBarHtml(r.name, r.count, REGION_TOTAL, 'var(--forest)')
             return (
               <div style="margin-bottom: 14px;">
                 <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-size: 13px;">
@@ -146,7 +146,7 @@ function HBarHtml(label: string, count: number, total: number, accent: string) {
               </div>
             )
           })}
-          <p style="font-size: 11px; color: var(--stone); margin-top: 20px; opacity: 0.7; line-height: 1.7;">
+          <p style="font-size: 11px; color: var(--stone); margin-top: 20px; line-height: 1.7;">
             ※ 勤務地が確定している卒業生のみ集計。<br />
             首都圏を中心に、北関東から関西・北海道まで広がりがあります。
           </p>
@@ -158,7 +158,7 @@ function HBarHtml(label: string, count: number, total: number, accent: string) {
   <section style="padding: 80px 0; background: var(--cream, #faf8f3);">
     <div class="container">
       <div style="margin-bottom: 48px;" data-reveal>
-        <p class="eyebrow">Support</p>
+        <p class="eyebrow">就職サポート</p>
         <h2 style="font-size: 24px; letter-spacing: 0.04em; margin-top: 8px;">4年間の就職サポート</h2>
         <p style="font-size: 13px; color: var(--stone); margin-top: 14px; line-height: 1.9; max-width: 640px;">
           入学から卒業まで、教員が一人ひとりの進路に伴走します。
@@ -169,7 +169,7 @@ function HBarHtml(label: string, count: number, total: number, accent: string) {
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;">
         {SUPPORT_STEPS.map((s, i) => (
           <div data-reveal data-reveal-delay={String(Math.min(i, 6))} style="background: #fff; padding: 28px 24px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.06); position: relative;">
-            <span style="font-size: 11px; letter-spacing: 0.12em; color: var(--moss, #6b7d52); font-weight: 600;">{s.year}</span>
+            <span style="font-size: 11px; letter-spacing: 0.12em; color: var(--forest); font-weight: 600;">{s.year}</span>
             <h3 style="font-size: 15px; margin-top: 10px; margin-bottom: 12px; letter-spacing: 0.02em; font-weight: 600;">{s.title}</h3>
             <p style="font-size: 12.5px; color: var(--stone); line-height: 1.85;">{s.body}</p>
           </div>
@@ -180,9 +180,9 @@ function HBarHtml(label: string, count: number, total: number, accent: string) {
 
   <section style="padding: 80px 0;">
     <div class="container">
-      <div data-reveal style="max-width: 720px; margin: 0 auto; padding: 40px 36px; background: var(--cream, #faf8f3); border-left: 3px solid var(--moss, #6b7d52); border-radius: 2px;">
+      <div data-reveal style="max-width: 720px; margin: 0 auto; padding: 40px 36px; background: var(--cream, #faf8f3); border-left: 3px solid var(--forest); border-radius: 2px;">
         <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 12px;">
-          <Sparkles size={16} style="color: var(--moss, #6b7d52);" />
+          <Sparkles size={16} style="color: var(--forest);" />
           <p class="eyebrow" style="margin: 0;">関連ページ</p>
         </div>
         <h3 style="font-size: 18px; letter-spacing: 0.02em; margin-bottom: 10px;">管理栄養士国家試験の結果と対策</h3>
@@ -190,7 +190,7 @@ function HBarHtml(label: string, count: number, total: number, accent: string) {
           本学科の国家試験合格率や、そこに至るまでの対策、学生一人ひとりの成長の物語を、
           数字と言葉でご紹介しています。
         </p>
-        <a href="/kokushi-report" style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--moss, #6b7d52); text-decoration: none; letter-spacing: 0.04em; border-bottom: 1px solid currentColor; padding-bottom: 2px;">
+        <a href="/kokushi-report" style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--forest); text-decoration: none; letter-spacing: 0.04em; border-bottom: 1px solid currentColor; padding-bottom: 2px;">
           国家試験結果のページへ
           <ArrowRight size={14} />
         </a>
@@ -201,7 +201,7 @@ function HBarHtml(label: string, count: number, total: number, accent: string) {
   <section style="padding: 80px 0 100px; background: var(--cream, #faf8f3);">
     <div class="container">
       <div data-reveal style="text-align: center; max-width: 640px; margin: 0 auto;">
-        <p class="eyebrow">Next Step</p>
+        <p class="eyebrow">次の一歩</p>
         <h2 style="font-size: 24px; letter-spacing: 0.04em; margin-top: 8px; margin-bottom: 18px;">気になったら、見にきてください</h2>
         <p style="font-size: 13px; color: var(--stone); line-height: 1.9; margin-bottom: 32px;">
           数字や説明だけでは伝わらない、教室の雰囲気・先輩や教員との距離感は、

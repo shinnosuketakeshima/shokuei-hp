@@ -53,7 +53,7 @@ const TitleTag = summary ? 'h2' : 'h1'
 <section class="voices" id="voices">
   <div class="container">
     <div class="voices__header" data-reveal>
-      <p class="eyebrow">学生の声 / Student Voices</p>
+      <p class="eyebrow">学生の声</p>
       <TitleTag class="section-title">
         在学生からのメッセージ
       </TitleTag>
@@ -77,7 +77,7 @@ const TitleTag = summary ? 'h2' : 'h1'
     </div>
 
     <div class="voices__columns-header" data-reveal style="margin-top: 80px; margin-bottom: 40px">
-      <p class="eyebrow">学生コラム / Student Column</p>
+      <p class="eyebrow">学生コラム</p>
       <h2 class="section-title">学生記者が伝える学科の日常</h2>
     </div>
 
@@ -91,7 +91,7 @@ const TitleTag = summary ? 'h2' : 'h1'
           <span class="column-card__date" style="font-size: 13px; color: var(--stone); margin-bottom: 8px">{c.date}</span>
           <h3 class="column-card__title" style="font-size: 1.1rem; margin-bottom: 12px; line-height: 1.5">{c.title}</h3>
           <p class="column-card__desc" style="font-size: 14px; color: var(--charcoal); margin-bottom: 20px; flex: 1">{c.desc}</p>
-          <a href={c.href} class="text-link" style="font-size: 14px; display: flex; align-items: center; gap: 4px; color: var(--terracotta); font-weight: bold" aria-label={`${c.title} の続きを読む`}>
+          <a href={c.href} class="text-link" style="font-size: 14px; display: flex; align-items: center; gap: 4px; color: var(--terracotta-dark); font-weight: bold" aria-label={`${c.title} の続きを読む`}>
             続きを読む <ArrowRight size={14} />
           </a>
         </article>

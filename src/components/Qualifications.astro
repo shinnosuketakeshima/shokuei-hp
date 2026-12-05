@@ -65,11 +65,10 @@ const TitleTag = summary ? 'h2' : 'h1'
 ---
 
 <section class="qualifications" id="qualifications">
-  <span class="qualifications__bg" aria-hidden="true">資格</span>
 
   <div class="qualifications__inner container">
-    <div class="qualifications__header" data-reveal="left">
-      <p class="eyebrow">取得資格 / Qualifications</p>
+    <div class="qualifications__header" data-reveal>
+      <p class="eyebrow">取得資格</p>
       <TitleTag class="section-title">
         卒業後に活かせる<br />
         7つの資格・免許
@@ -87,7 +86,7 @@ const TitleTag = summary ? 'h2' : 'h1'
             const Icon = q.icon
             return (
               <div class={`qual-card qual-card--hero${q.special ? ' qual-card--special' : ''}`} data-reveal="scale" style={`--reveal-delay: ${i * 0.1}s`}>
-                <p class="qual-badge">{q.special ? `★ ${q.badge}` : '国家資格'}</p>
+                <p class="qual-badge">{q.special ? q.badge : '国家資格'}</p>
                 <div class="qual-card__icon"><Icon size={18} /></div>
                 <h3 class="qual-card__title qual-card__title--hero">{q.title}</h3>
                 <p class="qual-card__note">{q.note}</p>

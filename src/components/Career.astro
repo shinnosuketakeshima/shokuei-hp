@@ -75,12 +75,11 @@ const TitleTag = summary ? 'h2' : 'h1'
 ---
 
 <section class="career" id="career">
-  <span class="career__deco" aria-hidden="true">進路</span>
 
   <div class="container">
     <div class="career__layout">
-      <div class="career__left" data-reveal="left">
-        <p class="eyebrow">進路・就職 / Career</p>
+      <div class="career__left" data-reveal>
+        <p class="eyebrow">進路・就職</p>
         <TitleTag class="career__stat-block" style="font-size: inherit; font-weight: inherit; margin: 0; border: none; padding: 0">
           <div class="career__rate">
             100<span class="career__rate-unit">%</span>
@@ -94,7 +93,7 @@ const TitleTag = summary ? 'h2' : 'h1'
           入学から卒業まで、教員が一人ひとりの希望に寄り添って就職相談に応じます。
         </p>
         {!summary && (
-          <p style="font-size: 11px; color: var(--stone); margin-top: 20px; opacity: 0.7; line-height: 1.7">
+          <p style="font-size: 11px; color: var(--stone); margin-top: 20px; line-height: 1.7">
             ※ 2025年3月卒業生の進路データに基づく主な就職先
           </p>
         )}
@@ -107,7 +106,7 @@ const TitleTag = summary ? 'h2' : 'h1'
         )}
       </div>
 
-      <div class="career__right" data-reveal="right" style="--reveal-delay: 0.2s">
+      <div class="career__right" data-reveal style="--reveal-delay: 0.2s">
         <div class="career__paths">
           {displayPaths.map((p, i) => (
             <div
