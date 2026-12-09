@@ -1,0 +1,74 @@
+---
+import { ArrowLeft, ChevronRight, Trophy } from '@lucide/astro'
+import { OFFICIAL_LINKS } from '../data/officialLinks.js'
+---
+
+<div class="lab-page">
+  <div class="container">
+
+    <div class="lab-page__header" data-reveal>
+      <a href="/sports-nutrition" class="lab-page__back-link">
+        <ArrowLeft size={16} />
+        <span>スポーツ栄養特集に戻る</span>
+      </a>
+      <p class="lab-page__eyebrow">キャンパスレポート</p>
+      <h1 class="lab-page__title">
+        女子サッカー部から、<span style="color: var(--terracotta-dark);">なでしこリーグへ</span>
+      </h1>
+      <p class="lab-page__subtitle">
+        今年度も、本学の女子サッカー部から2名の4年生が、なでしこリーグのチームに入団します。
+      </p>
+    </div>
+
+    <div class="lab-page__content">
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">1部に1名、2部に1名</h2>
+        <p class="lab-section__body">
+          本学女子サッカー部の4年生2名が、卒業後にプロの舞台へ進みます。入団先は、なでしこリーグ1部と2部のチームです。そのうち1名は、栄養を学んできた学生です。
+        </p>
+        <p class="lab-section__body">
+          部は関東大学女子サッカーリーグ1部で8位となり、12月23日から開催される全日本大学女子サッカー選手権大会にも出場します。
+        </p>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">競技と栄養は、同じキャンパスでつながっている</h2>
+        <p class="lab-section__body">
+          本学には、強豪の女子サッカー部と、栄養を学ぶ2つの学科が同じキャンパスにあります。選手として競技に打ち込みながら、食と栄養を学ぶ。その経験は、アスリート自身のコンディションづくりにも、将来スポーツの現場を支える専門性にも活きていきます。
+        </p>
+        <p class="lab-section__body">
+          食物栄養学科でも、3年次に「スポーツ栄養学」「運動生理学」「コーチング論」を学べます。スポーツと栄養に興味のある方は、次のページもご覧ください。
+        </p>
+        <p class="lab-section__body">
+          <a href="/sports-nutrition">スポーツ栄養特集 →</a><br />
+          <a href="/sports-nutrition-guide">公認スポーツ栄養士になるには？ →</a>
+        </p>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <div class="sn-cta-banner">
+          <p class="sn-cta-banner__eyebrow">
+            <Trophy size={14} aria-hidden="true" />
+            十文字学園女子大学 食物栄養学科
+          </p>
+          <h2 class="sn-cta-banner__title">
+            競技の現場と栄養の学びを、<br />
+            キャンパスで確かめてみませんか。
+          </h2>
+          <div class="sn-cta-banner__buttons">
+            <a href={OFFICIAL_LINKS.openCampus} target="_blank" rel="noopener noreferrer" class="sn-cta-btn sn-cta-btn--primary" data-ga-click="oc_soccer_report">
+              オープンキャンパスに申し込む
+              <ChevronRight size={16} aria-hidden="true" />
+            </a>
+            <a href={OFFICIAL_LINKS.request} target="_blank" rel="noopener noreferrer" class="sn-cta-btn sn-cta-btn--secondary" data-ga-click="request_soccer_report">
+              資料請求（無料）
+              <ChevronRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>

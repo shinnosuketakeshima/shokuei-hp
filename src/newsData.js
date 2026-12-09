@@ -1,5 +1,14 @@
 export const STATIC_NEWS = [
   {
+    id: 'soccer-nadeshiko',
+    date: '2026.12.9',
+    tag: 'レポート',
+    type: 'report',
+    title: '女子サッカー部から2名が、なでしこリーグへ',
+    hook: '今年度も4年生2名がなでしこリーグ1部・2部のチームに入団。競技と栄養の学びがつながる、同じキャンパスの環境を紹介します。',
+    href: '/soccer-nadeshiko-report',
+  },
+  {
     id: 'sports-nutrition-guide',
     date: '2026.12.9',
     tag: 'お知らせ',
