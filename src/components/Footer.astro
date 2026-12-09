@@ -1,4 +1,5 @@
 ---
+import { OFFICIAL_LINKS } from '../data/officialLinks.js'
 const LINKS_1 = [
   { label: '管理栄養士になるには', href: '/how-to-become' },
   { label: '学科について', href: '/features' },
@@ -16,10 +17,11 @@ const LINKS_1 = [
 ]
 
 const LINKS_2 = [
-  { label: '入試情報',          href: 'https://www.jumonji-u.ac.jp/jumonji-style/' },
-  { label: 'オープンキャンパス', href: 'https://www.jumonji-u.ac.jp/jumonji-style/open-campus/' },
-  { label: '資料請求',          href: 'https://entry24.s-axol.jp/jumonji-u/step1?ef=1' },
-  { label: '学科公式HP',        href: 'https://www.jumonji-u.ac.jp/humanlife/food/' },
+  { label: '入試情報',          href: OFFICIAL_LINKS.admission, ga: 'footer_admission' },
+  { label: 'オープンキャンパス', href: OFFICIAL_LINKS.openCampus, ga: 'footer_open_campus' },
+  { label: '資料請求',          href: OFFICIAL_LINKS.request, ga: 'footer_request_material' },
+  { label: '十文字スタイル 学科ページ', href: OFFICIAL_LINKS.styleDept, ga: 'footer_style_dept' },
+  { label: '学科公式HP',        href: OFFICIAL_LINKS.dept, ga: 'footer_dept_official' },
   { label: 'アクセス',          href: 'https://www.jumonji-u.ac.jp/outline/access/' },
   { label: '大学ホームページ',   href: 'https://www.jumonji-u.ac.jp/' },
 ]
@@ -120,7 +122,7 @@ const year = new Date().getFullYear()
         <ul class="footer__links">
           {LINKS_1.map(l => (
             <li>
-              <a href={l.href} class="footer__link" {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{l.label}</a>
+              <a href={l.href} class="footer__link" data-ga-click={l.ga} {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{l.label}</a>
             </li>
           ))}
         </ul>
@@ -131,7 +133,7 @@ const year = new Date().getFullYear()
         <ul class="footer__links">
           {LINKS_2.map(l => (
             <li>
-              <a href={l.href} class="footer__link" {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{l.label}</a>
+              <a href={l.href} class="footer__link" data-ga-click={l.ga} {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{l.label}</a>
             </li>
           ))}
         </ul>
