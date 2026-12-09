@@ -1,5 +1,14 @@
 export const STATIC_NEWS = [
   {
+    id: 'choosing-university',
+    date: '2026.12.9',
+    tag: 'お知らせ',
+    type: 'info',
+    title: '進路ガイド「管理栄養士養成校の選び方」を公開しました',
+    hook: '養成課程の確認、国家試験、臨地実習、少人数教育、資格、生活費まで。大学選びで見ておきたい6つのポイントをまとめました。',
+    href: '/choosing-university',
+  },
+  {
     id: 'takeshima-prune',
     date: '2026.11.26',
     tag: 'メディア掲載',

@@ -1,0 +1,119 @@
+---
+import { ArrowLeft, ChevronRight, GraduationCap } from '@lucide/astro'
+import { OFFICIAL_LINKS } from '../data/officialLinks.js'
+
+const POINTS = [
+  {
+    num: '1',
+    title: '「管理栄養士養成課程」として認められた4年制か',
+    body: '管理栄養士国家試験の受験資格を卒業時に得られるのは、管理栄養士養成施設（4年制）として指定された課程です。「栄養」と名のつく学科でも、栄養士までの課程の場合があります。募集要項や学科ページで「管理栄養士養成課程」と明記されているかを、まず確認しましょう。',
+  },
+  {
+    num: '2',
+    title: '国家試験の合格率と、その向き合い方',
+    body: '合格率は新卒受験者のものか、年ごとにどう推移しているか、数字が悪いときにどう改善しようとしているかを見ます。数字を隠さず開示している大学かどうかも、判断材料になります。',
+    link: '/kokushi-report',
+    linkLabel: '本学の国家試験結果を読む',
+  },
+  {
+    num: '3',
+    title: '臨地実習の場所と中身',
+    body: '病院・福祉施設・保健所・学校など、実習先の種類と、学生が現場でどんな役割を担うのかを確認します。実際に実習を経験した在学生の声は、パンフレットでは分からない手がかりになります。',
+    link: '/student-column-5',
+    linkLabel: '臨地実習を終えた学生の座談会',
+  },
+  {
+    num: '4',
+    title: '少人数で、教員との距離が近いか',
+    body: '国家試験対策でも研究室でも、一人ひとりを見てもらえるかが学びの質を左右します。募集定員と、研究室・ゼミでの指導体制を確認しましょう。本学の食物栄養学科は募集定員78名です。',
+    link: '/labs',
+    linkLabel: '研究室の一覧を見る',
+  },
+  {
+    num: '5',
+    title: '管理栄養士にプラスして得られる資格・学び',
+    body: '管理栄養士の資格に加えて、何を身につけられるかで将来の選択肢が変わります。本学では、第一種衛生管理者免許の試験免除に必要な科目を履修できるほか、副専攻など自分の強みを育てる仕組みがあります。',
+    link: '/qualifications',
+    linkLabel: '取得をめざせる資格を見る',
+  },
+  {
+    num: '6',
+    title: '通学・一人暮らしを含めた4年間の生活',
+    body: '毎日通える距離か、一人暮らしや寮にするならいくらかかるかも、続けられるかどうかに直結します。生活費の目安は、シミュレーターで比べられます。',
+    link: '/living-alone',
+    linkLabel: '一人暮らし費用を試算する',
+  },
+]
+---
+
+<div class="lab-page">
+  <div class="container">
+
+    <div class="lab-page__header" data-reveal>
+      <a href="/how-to-become" class="lab-page__back-link">
+        <ArrowLeft size={16} />
+        <span>管理栄養士になるには？に戻る</span>
+      </a>
+      <p class="lab-page__eyebrow">高校生のための進路ガイド</p>
+      <h1 class="lab-page__title">
+        管理栄養士養成校の<span style="color: var(--terracotta-dark);">選び方</span>
+      </h1>
+      <p class="lab-page__subtitle">
+        埼玉・首都圏で管理栄養士をめざす大学を選ぶときに、見ておきたい6つのポイントをまとめました。どの大学を検討するときにも使えるチェックリストです。
+      </p>
+    </div>
+
+    <div class="lab-page__content">
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">大学選びで見ておきたい6つのポイント</h2>
+        <p class="lab-section__body">
+          管理栄養士になるには、まず管理栄養士養成課程のある大学に進むのが最短ルートです。ただ、同じ養成課程でも、学びの環境や支援の厚さは大学ごとに違います。
+        </p>
+        <div class="lab-timeline">
+          {POINTS.map((p, i) => (
+            <div class="lab-timeline__step" data-reveal="left" style={`--reveal-delay: ${i * 0.06}s`}>
+              <div class="lab-timeline__num">{p.num}</div>
+              <div class="lab-timeline__content">
+                <h3>{p.title}</h3>
+                <p>{p.body}</p>
+                {p.link && <p><a href={p.link}>{p.linkLabel} →</a></p>}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">最後は、実際に見に行くのがいちばん</h2>
+        <p class="lab-section__body">
+          資料やWebサイトで分かることには限りがあります。気になる大学は、オープンキャンパスで教室や実習室の雰囲気、教員や在学生の話し方まで、実際に確かめてみてください。
+        </p>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <div class="sn-cta-banner">
+          <p class="sn-cta-banner__eyebrow">
+            <GraduationCap size={14} aria-hidden="true" />
+            十文字学園女子大学 食物栄養学科
+          </p>
+          <h2 class="sn-cta-banner__title">
+            まずは、キャンパスで<br />
+            確かめてみませんか。
+          </h2>
+          <div class="sn-cta-banner__buttons">
+            <a href={OFFICIAL_LINKS.openCampus} target="_blank" rel="noopener noreferrer" class="sn-cta-btn sn-cta-btn--primary" data-ga-click="oc_choosing_university">
+              オープンキャンパスに申し込む
+              <ChevronRight size={16} aria-hidden="true" />
+            </a>
+            <a href={OFFICIAL_LINKS.request} target="_blank" rel="noopener noreferrer" class="sn-cta-btn sn-cta-btn--secondary" data-ga-click="request_choosing_university">
+              資料請求（無料）
+              <ChevronRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
