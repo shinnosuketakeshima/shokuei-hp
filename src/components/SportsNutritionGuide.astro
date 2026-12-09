@@ -1,0 +1,136 @@
+---
+import { ArrowLeft, ChevronRight, GraduationCap } from '@lucide/astro'
+import { OFFICIAL_LINKS } from '../data/officialLinks.js'
+
+const STEPS = [
+  {
+    num: '1',
+    title: '管理栄養士養成課程のある4年制大学に入学',
+    body: '公認スポーツ栄養士をめざすには、まず管理栄養士の免許が必要です。養成課程のある大学なら、卒業時に管理栄養士国家試験の受験資格を得られます。',
+  },
+  {
+    num: '2',
+    title: '在学中にスポーツ栄養・運動生理を学ぶ',
+    body: '本学の食物栄養学科では、3年次に「スポーツ栄養学」「運動生理学」「コーチング論」を選択して学べます。基礎から競技の現場に近い内容まで、管理栄養士の視点で学びます。',
+  },
+  {
+    num: '3',
+    title: '管理栄養士国家試験に合格',
+    body: '国家試験対策は1年次から段階的に進みます。スポーツ栄養の学びと並行して、土台となる管理栄養士の資格を確実に取りましょう。',
+    link: '/support',
+    linkLabel: '国家試験サポート体制を見る',
+  },
+  {
+    num: '4',
+    title: 'スポーツの現場で栄養サポートの経験を積む',
+    body: '公認スポーツ栄養士の受験には、現場での栄養サポート経験が必要になります。就職後に積む人が多いなか、本学では、在学中から学生アスリートへの栄養サポートの経験を積みはじめられる環境があります。',
+  },
+  {
+    num: '5',
+    title: '公認スポーツ栄養士の認定を受ける',
+    body: '日本栄養士会と日本スポーツ協会が共同で認定する資格です。受験・登録の条件は見直されることがあるため、出願前に認定団体の最新の案内を必ず確認してください。',
+  },
+]
+
+const POINTS = [
+  {
+    title: '公認スポーツ栄養士の教員から学べる',
+    body: '健康栄養学科の村田浩子教授（博士・スポーツ科学、公認スポーツ栄養士）や徳野裕子准教授（公認スポーツ栄養士）らが、スポーツ栄養の指導にあたっています。',
+  },
+  {
+    title: '他学科の専門ゼミにも参加できる',
+    body: '食物栄養学科に在籍したまま、副指導教員制度を使って、健康栄養学科のスポーツ専門教員のゼミ活動に参加できます。',
+  },
+  {
+    title: '強豪女子サッカー部が同じキャンパスに',
+    body: '本物のアスリートが身近にいる環境で、学んだ知識を試せます。選手として在学しながら栄養を学び、競技経験を専門性に変える道もあります。',
+  },
+]
+---
+
+<div class="lab-page">
+  <div class="container">
+
+    <div class="lab-page__header" data-reveal>
+      <a href="/sports-nutrition" class="lab-page__back-link">
+        <ArrowLeft size={16} />
+        <span>スポーツ栄養特集に戻る</span>
+      </a>
+      <p class="lab-page__eyebrow">高校生のための進路ガイド</p>
+      <h1 class="lab-page__title">
+        公認スポーツ栄養士に<span style="color: var(--terracotta-dark);">なるには？</span>
+      </h1>
+      <p class="lab-page__subtitle">
+        スポーツ選手を食と栄養で支える仕事をめざす高校生へ。必要な資格と、大学4年間の過ごし方、その先の道筋を整理しました。
+      </p>
+    </div>
+
+    <div class="lab-page__content">
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">結論：まず「管理栄養士」になることが出発点</h2>
+        <p class="lab-section__body">
+          公認スポーツ栄養士は、管理栄養士の免許を持っていることが前提の資格です。つまり、スポーツ栄養の専門家をめざす場合でも、最初のゴールは管理栄養士国家試験の合格になります。管理栄養士養成課程のある4年制大学で、医療・臨床の基礎をしっかり固めることが、スポーツの現場でも強みになります。
+        </p>
+        <p class="lab-section__body">
+          管理栄養士になるまでの全体像は、<a href="/how-to-become">管理栄養士になるには？</a>で解説しています。
+        </p>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">公認スポーツ栄養士への5ステップ</h2>
+        <div class="lab-timeline">
+          {STEPS.map((s, i) => (
+            <div class="lab-timeline__step" data-reveal="left" style={`--reveal-delay: ${i * 0.06}s`}>
+              <div class="lab-timeline__num">{s.num}</div>
+              <div class="lab-timeline__content">
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+                {s.link && <p><a href={s.link}>{s.linkLabel} →</a></p>}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">十文字学園女子大学 食物栄養学科で学ぶ3つの強み</h2>
+        <div class="sn-evidence-cards">
+          {POINTS.map((p, i) => (
+            <div class="sn-evidence-card" data-reveal data-reveal-delay={i > 0 ? String(i) : undefined}>
+              <h3 class="sn-evidence-card__title">{p.title}</h3>
+              <p class="sn-evidence-card__body">{p.body}</p>
+            </div>
+          ))}
+        </div>
+        <p class="lab-section__body">
+          科目や教員の詳細は<a href="/sports-nutrition">スポーツ栄養特集</a>にまとめています。
+        </p>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <div class="sn-cta-banner">
+          <p class="sn-cta-banner__eyebrow">
+            <GraduationCap size={14} aria-hidden="true" />
+            十文字学園女子大学 食物栄養学科
+          </p>
+          <h2 class="sn-cta-banner__title">
+            スポーツと栄養を学べる環境を、<br />
+            キャンパスで確かめてみませんか。
+          </h2>
+          <div class="sn-cta-banner__buttons">
+            <a href={OFFICIAL_LINKS.openCampus} target="_blank" rel="noopener noreferrer" class="sn-cta-btn sn-cta-btn--primary" data-ga-click="oc_sports_guide">
+              オープンキャンパスに申し込む
+              <ChevronRight size={16} aria-hidden="true" />
+            </a>
+            <a href={OFFICIAL_LINKS.request} target="_blank" rel="noopener noreferrer" class="sn-cta-btn sn-cta-btn--secondary" data-ga-click="request_sports_guide">
+              資料請求（無料）
+              <ChevronRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>

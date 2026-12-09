@@ -1,5 +1,14 @@
 export const STATIC_NEWS = [
   {
+    id: 'sports-nutrition-guide',
+    date: '2026.12.9',
+    tag: 'お知らせ',
+    type: 'info',
+    title: '進路ガイド「公認スポーツ栄養士になるには？」を公開しました',
+    hook: '管理栄養士の免許が出発点。大学4年間の学び方から現場での経験の積み方まで、5ステップで解説します。',
+    href: '/sports-nutrition-guide',
+  },
+  {
     id: 'choosing-university',
     date: '2026.12.9',
     tag: 'お知らせ',
