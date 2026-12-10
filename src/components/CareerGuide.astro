@@ -1,0 +1,99 @@
+---
+import { ArrowLeft, ChevronRight, Briefcase } from '@lucide/astro'
+import { OFFICIAL_LINKS } from '../data/officialLinks.js'
+
+const JOBS = [
+  { name: '保育園', count: 25 },
+  { name: '調剤薬局・ドラッグストア', count: 21 },
+  {
+    name: '病院・クリニック',
+    count: 18,
+    link: '/student-column-7',
+    linkLabel: '病院給食の舞台裏（学生コラム）',
+  },
+  { name: '給食受託会社', count: 14 },
+  { name: '食品メーカー・関連企業', count: 11 },
+  {
+    name: '高齢者・福祉施設',
+    count: 7,
+    link: '/student-column-6',
+    linkLabel: '好きな味があれば、食べられる（学生コラム）',
+  },
+]
+---
+
+<div class="lab-page">
+  <div class="container">
+
+    <div class="lab-page__header" data-reveal>
+      <a href="/career" class="lab-page__back-link">
+        <ArrowLeft size={16} />
+        <span>進路・就職実績に戻る</span>
+      </a>
+      <p class="lab-page__eyebrow">高校生のための進路ガイド</p>
+      <h1 class="lab-page__title">
+        卒業生の<span style="color: var(--terracotta-dark);">就職先</span>
+      </h1>
+      <p class="lab-page__subtitle">
+        2025年3月卒業生の就職先を、分野別の人数で紹介します。
+      </p>
+    </div>
+
+    <div class="lab-page__content">
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">卒業生の就職先は、病院だけではありません</h2>
+        <p class="lab-section__body">
+          本学食物栄養学科の2025年3月卒業生127名の進路実績から、人数の多い就職先を紹介します。人数は、その分野に進んだ卒業生の数です。
+        </p>
+        <div class="sn-evidence-cards">
+          {JOBS.map((j, i) => (
+            <div class="sn-evidence-card" data-reveal data-reveal-delay={i % 3 > 0 ? String(i % 3) : undefined}>
+              <span class="sn-evidence-card__dept">{j.count}名</span>
+              <h3 class="sn-evidence-card__title">{j.name}</h3>
+              {j.link && <p class="sn-evidence-card__body"><a href={j.link}>{j.linkLabel} →</a></p>}
+            </div>
+          ))}
+        </div>
+        <p class="lab-section__body">
+          このほか、公務員・自衛官（4名）、スーパー・百貨店などの小売（5名）、歯科クリニック（4名）、進学など、進路は多様です。全体の内訳は<a href="/career">進路・就職実績</a>にまとめています。
+        </p>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">働く場所は、実習で確かめられる</h2>
+        <p class="lab-section__body">
+          本学では2年次から、給食経営管理実習や臨地実習で、病院や福祉施設などの現場を経験します。実際に働く場所を体験することで、自分の向き不向きを確かめながら、進路を考えられます。3年次からは個別の進路相談が本格的にはじまり、国家試験対策と就職活動の準備を並行して進めます。
+        </p>
+        <p class="lab-section__body">
+          <a href="/support">国家試験サポート体制 →</a><br />
+          <a href="/how-to-become">管理栄養士になるには？ →</a>
+        </p>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <div class="sn-cta-banner">
+          <p class="sn-cta-banner__eyebrow">
+            <Briefcase size={14} aria-hidden="true" />
+            十文字学園女子大学 食物栄養学科
+          </p>
+          <h2 class="sn-cta-banner__title">
+            どんな場所で働きたいか、<br />
+            4年間かけて見つけませんか。
+          </h2>
+          <div class="sn-cta-banner__buttons">
+            <a href={OFFICIAL_LINKS.openCampus} target="_blank" rel="noopener noreferrer" class="sn-cta-btn sn-cta-btn--primary" data-ga-click="oc_career_guide">
+              オープンキャンパスに申し込む
+              <ChevronRight size={16} aria-hidden="true" />
+            </a>
+            <a href={OFFICIAL_LINKS.request} target="_blank" rel="noopener noreferrer" class="sn-cta-btn sn-cta-btn--secondary" data-ga-click="request_career_guide">
+              資料請求（無料）
+              <ChevronRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>

@@ -37,6 +37,7 @@ const routes = [
   { path: '/eiyo-app-report', changefreq: 'monthly', priority: '0.7' },
   { path: '/lab-takeshima-column', changefreq: 'monthly', priority: '0.6' },
   { path: '/takeshima-prune-report', changefreq: 'monthly', priority: '0.7' },
+  { path: '/career-guide', changefreq: 'monthly', priority: '0.8' },
   { path: '/soccer-nadeshiko-report', changefreq: 'monthly', priority: '0.7' },
   { path: '/sports-nutrition-guide', changefreq: 'monthly', priority: '0.8' },
   { path: '/choosing-university', changefreq: 'monthly', priority: '0.8' },

@@ -1,11 +1,20 @@
 export const STATIC_NEWS = [
   {
+    id: 'career-guide',
+    date: '2026.12.9',
+    tag: 'お知らせ',
+    type: 'info',
+    title: '進路ガイド「卒業生の就職先」を公開しました',
+    hook: '2025年3月卒業生の就職先を、分野別の人数で紹介します。',
+    href: '/career-guide',
+  },
+  {
     id: 'soccer-nadeshiko',
     date: '2026.12.9',
     tag: 'レポート',
     type: 'report',
     title: '女子サッカー部から2名が、なでしこリーグへ',
-    hook: '今年度も4年生2名がなでしこリーグ1部・2部のチームに入団。競技と栄養の学びがつながる、同じキャンパスの環境を紹介します。',
+    hook: '今年度、4年生2名がなでしこリーグ1部・2部のチームに入団します。',
     href: '/soccer-nadeshiko-report',
   },
   {
