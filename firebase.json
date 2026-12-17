@@ -11,6 +11,13 @@
       "**/.*",
       "**/node_modules/**"
     ],
+    "redirects": [
+      {
+        "source": "/sitemap.xml",
+        "destination": "/sitemap-index.xml",
+        "type": 301
+      }
+    ],
     "rewrites": [
       {
         "source": "/api/jev/classify",
