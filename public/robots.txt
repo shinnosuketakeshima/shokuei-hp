@@ -10,4 +10,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://shokuei-hp.web.app/sitemap.xml
+Sitemap: https://shokuei-hp.web.app/sitemap-index.xml
