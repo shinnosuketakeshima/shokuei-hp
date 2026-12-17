@@ -41,3 +41,37 @@ dist-astro/
 
 # Claude Code 個人設定
 .claude/settings.local.json
+
+# docs/ の作業用資料（未追跡のまま保持）
+docs/2025卒業研究（山崎） 説明用.pptx
+docs/2025研究室紹介（髙田）.pptx
+docs/code_artifact.html
+docs/dormy/
+docs/files.zip
+docs/sports-nutrition-content-edit.md
+docs/student-reporter-rinchi-zadankai-draft.md
+docs/superpowers/plans/2026-05-31-lab-niikura.md
+docs/superpowers/plans/2026-05-31-lab-yamazaki.md
+docs/superpowers/plans/2026-06-10-sports-nutrition-health-dept.md
+docs/superpowers/specs/2026-06-05-sports-nutrition-design .old
+docs/superpowers/specs/2026-06-10-sports-nutrition-health-dept-design.md
+docs/tabeken/
+docs/ニコニコ農園部1.JPG
+docs/ニコニコ農園部2.JPG
+docs/ニコニコ農園部3.JPG
+docs/ニコニコ農園部4.JPG
+docs/ニコニコ農園部5.JPG
+docs/国家試験対策.pptx
+docs/応用栄養学_演習問題_20問.html
+docs/教員写真/yamazaki
+docs/期末試験1.JPG
+docs/期末試験2.JPG
+docs/解剖生理学発表会.JPG
+docs/解剖生理学発表会2.JPG
+docs/食栄OC午前イベント･管理栄養士を知ろう.JPG
+
+# その他の未追跡ファイル（Codex用指示・公開コメント資料）
+.agents/
+AGENTS.md
+scripts/create_public_comment_docx.py
+栄養士法施行規則改正案_パブリックコメント_連名案_2026-12-03.docx
