@@ -1,5 +1,11 @@
 ---
 import HeroBg from '../top.jpg'
+import { OFFICIAL_LINKS } from '../data/officialLinks.js'
+
+const APPLY_CTAS = [
+  { label: 'オープンキャンパスに申し込む', href: OFFICIAL_LINKS.openCampus, ga: 'hero_open_campus', primary: true },
+  { label: '資料請求（無料）', href: OFFICIAL_LINKS.request, ga: 'hero_request_material', primary: false },
+]
 
 const CTAS = [
   { label: '十文字の4年間を見る', href: '/campus-life' },
@@ -39,7 +45,15 @@ const CTAS = [
     </h1>
 
     <p
-      class="mt-4 max-w-2xl text-pretty text-[clamp(15px,2vw,19px)] leading-[1.7] font-medium text-white/90"
+      class="mt-4 max-w-2xl text-[clamp(14px,1.8vw,18px)] font-bold tracking-wide text-white"
+      data-reveal
+      style="--reveal-delay: 0.15s"
+    >
+      管理栄養士をめざす4年制・定員78名
+    </p>
+
+    <p
+      class="mt-3 max-w-2xl text-pretty text-[clamp(15px,2vw,19px)] leading-[1.7] font-medium text-white"
       data-reveal
       style="--reveal-delay: 0.2s"
     >
@@ -48,7 +62,7 @@ const CTAS = [
     </p>
 
     <p
-      class="mt-6 max-w-2xl text-pretty text-[clamp(13px,1.6vw,15px)] leading-[1.9] font-light text-white/75"
+      class="mt-6 max-w-2xl text-pretty text-[clamp(13px,1.6vw,15px)] leading-[1.9] font-normal text-white/95"
       data-reveal
       style="--reveal-delay: 0.3s"
     >
@@ -56,16 +70,33 @@ const CTAS = [
     </p>
 
     <div
-      class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4"
+      class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4"
       data-reveal
       style="--reveal-delay: 0.45s"
     >
-      {CTAS.map((cta) => (
+      {APPLY_CTAS.map((cta) => (
         <a
           href={cta.href}
-          class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3 text-[13px] font-medium tracking-wide text-[#4a3f3f] shadow-lg transition-colors duration-200 hover:bg-[#f5eaea]"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-ga-click={cta.ga}
+          class={cta.primary
+            ? 'inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-[#c0553a] px-6 py-3 text-[14px] font-bold tracking-wide text-white shadow-lg transition-colors duration-200 hover:bg-[#a84630]'
+            : 'inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3 text-[14px] font-bold tracking-wide text-[#4a3f3f] shadow-lg transition-colors duration-200 hover:bg-[#f5eaea]'}
         >
           {cta.label}
+        </a>
+      ))}
+    </div>
+
+    <p class="mt-4 text-[13px] font-medium tracking-wide text-white">
+      就職率100%（2025年3月卒）／定員78名／管理栄養士＋第一種衛生管理者をめざせる
+    </p>
+
+    <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[13px]">
+      {CTAS.map((cta) => (
+        <a href={cta.href} class="font-medium text-white underline underline-offset-4 decoration-white/60 hover:decoration-white">
+          {cta.label} →
         </a>
       ))}
     </div>
