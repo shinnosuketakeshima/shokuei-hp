@@ -6678,6 +6678,7 @@ html.js [data-reveal].is-visible {
   font-weight: 700;
   line-height: 1.6;
 }
+.qz-card__quiz-part { display: inline-block; }
 .qz-card__total { margin-top: 14px; font-size: 14px; color: var(--stone); }
 .qz-card__score {
   font-family: var(--font-serif);

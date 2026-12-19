@@ -37,6 +37,8 @@ export interface QuizDefinition {
   title: string
   /** 結果カード・コピー文面に使う短い名称 */
   shortTitle: string
+  /** 結果カード用の改行位置（各要素は途中で折り返さない） */
+  cardTitleParts: string[]
   lead: string
   eyebrow: string
   seo: {

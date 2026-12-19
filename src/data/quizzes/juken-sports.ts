@@ -7,6 +7,7 @@ export const JUKEN_SPORTS: QuizDefinition = validateQuiz({
   gaLabel: 'juken-sports',
   title: '受験生・部活生のための「食と栄養」1分クイズ（全5問）',
   shortTitle: '受験生・部活生のための食と栄養1分クイズ',
+  cardTitleParts: ['受験生・部活生のための', '食と栄養1分クイズ'],
   eyebrow: '管理栄養士・食の常識 1分クイズ',
   lead: '管理栄養士が学ぶ栄養学・生理学の知識から、試験や部活のパフォーマンスに関わる5問を出題します。',
   cardSummary: '試験前の食事、朝食、水分補給、夜食、貧血予防。受験生・部活生に役立つ5問。',

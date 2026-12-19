@@ -84,7 +84,7 @@ const configJson = JSON.stringify(config).replace(/</g, '\\u003c')
 
       <div class="qz-card" data-result-card>
         <p class="qz-card__eyebrow">{quiz.eyebrow}</p>
-        <p class="qz-card__quiz">{quiz.shortTitle}</p>
+        <p class="qz-card__quiz">{quiz.cardTitleParts.map((t) => <span class="qz-card__quiz-part">{t}</span>)}</p>
         <p class="qz-card__total">{total}問中</p>
         <p class="qz-card__score"><span data-result-score>0</span><span class="qz-card__score-unit">問正解</span></p>
         <ul class="qz-card__dots" data-result-dots aria-hidden="true">
