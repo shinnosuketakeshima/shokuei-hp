@@ -1,5 +1,14 @@
 export const STATIC_NEWS = [
   {
+    id: 'col9',
+    date: '2026.12.19',
+    tag: '学生コラム',
+    type: 'column',
+    title: '農×食×栄養で、未来をつくる。高大連携プロジェクト報告会に行ってきました',
+    hook: '8種の地元野菜ふりかけ、朝霞第三小学校での食育授業、そしてGREEN×EXPO 2027へ。1年間の活動を学生が報告します。',
+    href: '/student-column-9',
+  },
+  {
     id: 'career-guide',
     date: '2026.12.9',
     tag: 'お知らせ',

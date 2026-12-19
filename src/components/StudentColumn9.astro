@@ -1,0 +1,158 @@
+---
+import { ArrowLeft } from '@lucide/astro'
+import venue from '../assets/kodai-report/venue.webp'
+import apron from '../assets/kodai-report/apron.webp'
+import harvest from '../assets/kodai-report/harvest.webp'
+import present1 from '../assets/kodai-report/present1.webp'
+import present2 from '../assets/kodai-report/present2.webp'
+import cards from '../assets/kodai-report/cards.webp'
+import speech from '../assets/kodai-report/speech.webp'
+---
+
+<div class="lab-page">
+  <div class="container">
+
+    <div data-reveal="left">
+      <a href="/voices" class="lab-page__back-link">
+        <ArrowLeft size={16} />
+        <span>学生の声・コラムに戻る</span>
+      </a>
+    </div>
+
+    <div class="lab-page__header" data-reveal style="--reveal-delay: 0.1s">
+      <p class="lab-page__eyebrow">学生コラム</p>
+      <h1 class="lab-page__title">
+        農×食×栄養で、未来をつくる。<br />高大連携プロジェクト報告会に行ってきました
+      </h1>
+      <p class="lab-page__subtitle">2026年12月 食物栄養学科 学生ライター</p>
+    </div>
+
+    <div class="lab-page__content">
+      <section class="lab-section" data-reveal>
+        <p class="lab-section__body">
+          12月19日(土)、JAあさか野の施設で「2026年度『食の未来をつくる』高大連携プロジェクト報告会」が開かれました。今年度のテーマは「まるごと埼玉！栄養たっぷりおむすび大作戦」。管理栄養士をめざす本学の学生と、調理師をめざす駒場学園高校の生徒、JAあさか野や地元の農家さん、企業、行政が一緒になって、1年間の成果を発表しました。
+        </p>
+      </section>
+
+      <div class="column-figure" data-reveal>
+        <img src={venue.src} alt="報告会の会場。高校生と大学生が一緒に発表を進めている様子" loading="lazy" decoding="async" />
+        <p class="column-figure__caption">▲ 報告会の会場。高校生と大学生が一緒に進行・発表しました。</p>
+      </div>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">「農・食・栄養」の共同事業体に</h2>
+        <p class="lab-section__body">
+          この高大連携プロジェクトは2023年から続いています。2026年度は新たにJAあさか野が加わり、「農と食で若者の未来をつなぐ共同事業体」になりました。
+        </p>
+        <p class="lab-section__body">
+          きっかけは、高校生・大学生125名を対象にした食事調査(株式会社オルトメディコ協力)です。「約3分の1が朝食を食べていない」「加工食品や塩分に偏りがある」「若い世代の米離れ」といった課題が見えてきました。そこで今年度は「お米」を軸に、生産現場の体験から商品開発、次の世代への食育までを、ひとつながりで取り組みました。
+        </p>
+      </section>
+
+      <div class="column-figure" data-reveal>
+        <img src={apron.src} alt="お揃いの赤いエプロンを着て発表する学生" loading="lazy" decoding="async" />
+        <p class="column-figure__caption">▲ おにぎりのロゴが入った、お揃いの赤いエプロンで発表しました。</p>
+      </div>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">泥だらけの農作業で知った、一粒の重み</h2>
+        <p class="lab-section__body">
+          3月から秋にかけて、学生と生徒は何度も農業の現場へ通いました。報告会の当日も、午前の交流会のあと、午後は畑でニンジンの収穫を体験しています。
+        </p>
+
+      <div class="column-figure" data-reveal>
+        <img src={harvest.src} alt="畑でニンジンの収穫を体験する参加者たち" loading="lazy" decoding="async" />
+        <p class="column-figure__caption">▲ 当日午後の畑でのニンジン収穫体験。</p>
+      </div>
+        <ul class="lab-publication-list">
+          <li>お米づくり:温湯消毒(3月)、田植え(5月)、米農家さんの講義(6月)、品質検査・志木市の田んぼ見学と新米の試食(9月)</li>
+          <li>野菜・果物:サトイモのマルチ剥がし、ジャガイモ掘り、ナス・ピーマン・ゴーヤ・オクラなどの収穫、イチゴの育苗</li>
+        </ul>
+        <p class="lab-section__body">
+          夏の暑さの中での作業や、天候に左右される栽培管理の難しさを肌で感じたことで、普段何気なく食べているお米や野菜が、どれだけの手間をかけて育てられているかを実感する機会になりました。
+        </p>
+      </section>
+
+      <div class="column-figure" data-reveal>
+        <img src={present1.src} alt="スライドを前に農作業体験について発表する学生" loading="lazy" decoding="async" />
+        <p class="column-figure__caption">▲ スライドを使って、農作業体験の学びを発表しました。</p>
+      </div>
+
+      <div class="column-figure" data-reveal>
+        <img src={present2.src} alt="スライドを前に発表する学生たち" loading="lazy" decoding="async" />
+        <p class="column-figure__caption">▲ 発表は学生と生徒が分担して行いました。</p>
+      </div>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">規格外トマトが大変身！8種の野菜ふりかけ</h2>
+        <p class="lab-section__body">
+          生産現場での学びを形にしたのが、三島食品株式会社の監修のもと、高校生が中心になって開発した「オリジナル野菜ふりかけ」です。JAあさか野の管内で採れた規格外のトマトをはじめ、枝豆、カボチャ、サツマイモ、ゴボウ、ニンジンなど、地元の野菜8種類と鰹節を使っています。
+        </p>
+        <ul class="lab-publication-list">
+          <li>うま味の相乗効果:トマト(グルタミン酸)と鰹節(イノシン酸)で、深みのある味に</li>
+          <li>食感の工夫:サツマイモは焦げにくいペースト状に、カボチャは薄く広げて乾燥させ、サクサク食感に</li>
+          <li>加工の効率:冷凍・解凍で細胞を壊し、脱水しやすくする</li>
+        </ul>
+        <p class="lab-section__body">
+          大学の文化祭「桐華祭」では、志木市産コシヒカリとこのふりかけを組み合わせたおむすび「彩りごはん」を販売しました。結果は、文化展・飲食店の両部門で「桐華祭賞」をダブル受賞。アンケートでは購入者の約6割が「地元でこれらの野菜が採れることを知らなかった」と答えていて、地産地消の魅力を若い世代に届ける一歩になりました。
+        </p>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">小学生が90分、夢中になった食育授業</h2>
+        <p class="lab-section__body">
+          活動の成果は、地域の学校にも届けられました。10月・11月には、朝霞市立朝霞第三小学校の6年生約130名を対象に、「おいしいバランス大作戦！みんなで作る元気ごはん」をテーマにした90分の食育授業を行いました。
+        </p>
+        <p class="lab-section__body">
+          使ったのは、株式会社オルトメディコの協力で作った「オリジナル食育料理カード」とワークシートです。子どもたちは、主食・主菜・副菜・汁物の組み合わせや、カルシウム、ビタミンC、塩分といった栄養バランスを自分で確かめながら、献立づくりに挑戦しました。
+        </p>
+        <p class="lab-section__body">
+          授業に同行した朝霞市教育委員会の担当者の方からは、「90分の授業で子どもたちが最後まで飽きずに食らいついていた。同行した市の栄養士も舌を巻く素晴らしい教材と進行だった」という言葉をいただきました。学校給食では「ごま豆乳味噌汁」や開発したふりかけ、農家さんマップ付きの特製バンダナも提供され、子どもたちが食に関心をもつきっかけになりました。
+        </p>
+
+      <div class="column-figure" data-reveal>
+        <img src={cards.src} alt="「オリジナル食育料理カード」を掲げる参加者たち" loading="lazy" decoding="async" />
+        <p class="column-figure__caption">▲ 報告会でも食育料理カードを使い、授業の内容を会場の皆さまと一緒に体験しました。</p>
+      </div>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">次の舞台は「GREEN×EXPO 2027」</h2>
+        <p class="lab-section__body">
+          報告会の終盤には、農林水産省・関東農政局の担当者の方から、2027年に横浜で開かれる国際園芸博覧会「GREEN×EXPO 2027」の日本政府苑で、学生が主体となって食と農の魅力を発信する場への参画に、大きな期待が寄せられました。
+        </p>
+        <p class="lab-section__body">
+          地元の農家の方からは、「農業の厳しさを肌で感じてもらえてよかった。同世代の若者が真剣に取り組む姿を見て、食の未来だけでなく、この国の未来もまだまだ捨てたものではないと感じた」という講評をいただきました。
+        </p>
+
+      <div class="column-figure" data-reveal>
+        <img src={speech.src} alt="マイクを持って話す来賓と、横で見守る学生" loading="lazy" decoding="async" />
+        <p class="column-figure__caption">▲ 報告会の終盤、来賓の方からお話をいただきました。</p>
+      </div>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">連携・ご協力いただいた皆さま(順不同・敬称略)</h2>
+        <ul class="lab-publication-list">
+          <li>駒場学園高等学校</li>
+          <li>JAあさか野・管内生産者の皆さま</li>
+          <li>農林水産省 関東農政局</li>
+          <li>朝霞市教育委員会・朝霞市立朝霞第三小学校</li>
+          <li>三島食品株式会社</li>
+          <li>株式会社オルトメディコ</li>
+        </ul>
+        <p class="lab-section__body">
+          プロジェクトの背景は<a href="/koudai-project">高大連携プロジェクト「食の未来を創る」</a>でも紹介しています。
+        </p>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">編集後記</h2>
+        <p class="lab-section__body">
+          調理、栄養、農業。立場の違う人たちが一年をかけて同じ「おむすび」に向き合った報告会でした。教室の外で学んだことが、ふりかけや食育授業という形になって地域に届いていることを、あらためて知りました。
+        </p>
+      </section>
+    </div>
+
+  </div>
+</div>
