@@ -1,0 +1,350 @@
+---
+// 1問ずつ進む「タップ→即解説→次へ→結果カード」型のクイズ。
+// データは src/data/quizzes/*.ts の QuizDefinition を受け取る（1ページ1クイズ前提）。
+import { ChevronRight, RotateCcw, Copy, Send } from '@lucide/astro'
+import type { QuizDefinition } from '../../data/quizzes/types'
+import { OFFICIAL_LINKS } from '../../data/officialLinks.js'
+
+interface Props {
+  quiz: QuizDefinition
+}
+
+const { quiz } = Astro.props
+const total = quiz.questions.length
+const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
+const lineHref = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(quiz.share.lineUrl)}`
+
+const config = {
+  gaLabel: quiz.gaLabel,
+  total,
+  ranks: quiz.ranks,
+  copyUrl: quiz.share.copyUrl,
+  copyTemplate: quiz.share.copyTemplate,
+}
+const configJson = JSON.stringify(config).replace(/</g, '\\u003c')
+---
+
+<div class="qz" data-quiz-root>
+  <script is:inline type="application/json" data-quiz-config set:html={configJson} />
+
+  <div class="qz-stage" data-quiz-stage>
+    <div class="qz-progress" data-quiz-progress>
+      <div class="qz-progress__row">
+        <span class="qz-progress__label"><span data-progress-now>1</span> / {total}</span>
+        <span class="qz-progress__hint">全{total}問・約1分</span>
+      </div>
+      <div
+        class="qz-progress__bar"
+        role="progressbar"
+        aria-label="クイズの進み具合"
+        aria-valuemin="1"
+        aria-valuemax={total}
+        aria-valuenow="1"
+        data-progress-bar
+      >
+        <div class="qz-progress__fill" data-progress-fill style={`width:${(1 / total) * 100}%`}></div>
+      </div>
+    </div>
+
+    {quiz.questions.map((q, i) => (
+      <section class="qz-panel" data-q-panel data-answer={q.answerIndex} hidden={i !== 0} aria-labelledby={`qz-q-${i}`}>
+        <p class="qz-q__no">Q{i + 1}<span class="qz-q__topic">{q.topic}</span></p>
+        <h2 class="qz-q__text" id={`qz-q-${i}`} tabindex="-1">{q.question}</h2>
+        <ul class="qz-choices">
+          {q.choices.map((c, j) => (
+            <li>
+              <button type="button" class="qz-choice" data-choice={j}>
+                <span class="qz-choice__mark" aria-hidden="true">{LETTERS[j]}</span>
+                <span class="qz-choice__text">{c}</span>
+                <span class="qz-choice__verdict" aria-hidden="true"></span>
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        <div class="qz-feedback" data-feedback hidden tabindex="-1" aria-live="polite">
+          <p class="qz-feedback__verdict" data-verdict></p>
+          <p class="qz-feedback__answer">正解は <strong>{LETTERS[q.answerIndex]}</strong>：{q.choices[q.answerIndex]}</p>
+          <p class="qz-feedback__exp">{q.explanation}</p>
+          <a class="qz-feedback__learn" href={q.learnLink.href}>
+            <span class="qz-feedback__learn-label">学科の学び</span>
+            <span class="qz-feedback__learn-text">{q.learnLink.text}</span>
+            <ChevronRight size={16} aria-hidden="true" />
+          </a>
+          <button type="button" class="qz-next" data-next>
+            {i === total - 1 ? '結果を見る' : '次の問題へ'}
+            <ChevronRight size={18} aria-hidden="true" />
+          </button>
+        </div>
+      </section>
+    ))}
+
+    <section class="qz-result" data-result hidden aria-labelledby="qz-result-title">
+      <h2 class="qz-result__title" id="qz-result-title" tabindex="-1">結果発表</h2>
+
+      <div class="qz-card" data-result-card>
+        <p class="qz-card__eyebrow">{quiz.eyebrow}</p>
+        <p class="qz-card__quiz">{quiz.shortTitle}</p>
+        <p class="qz-card__total">{total}問中</p>
+        <p class="qz-card__score"><span data-result-score>0</span><span class="qz-card__score-unit">問正解</span></p>
+        <ul class="qz-card__dots" data-result-dots aria-hidden="true">
+          {quiz.questions.map(() => <li class="qz-card__dot"></li>)}
+        </ul>
+        <p class="qz-card__rank" data-result-rank></p>
+        <p class="qz-card__comment" data-result-comment></p>
+        <p class="qz-card__dept">十文字学園女子大学 食物栄養学科</p>
+      </div>
+      <p class="qz-result__hint">上のカードをスクリーンショットして、ストーリーズなどで共有できます。</p>
+
+      <div class="qz-share">
+        <a
+          class="qz-btn qz-btn--line"
+          href={lineHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-share-line
+        >
+          <Send size={18} aria-hidden="true" />
+          LINEで送る
+        </a>
+        <button type="button" class="qz-btn qz-btn--copy" data-share-copy>
+          <Copy size={18} aria-hidden="true" />
+          結果とURLをコピー
+        </button>
+        <p class="qz-share__msg" data-copy-msg role="status" aria-live="polite" hidden></p>
+        <textarea class="qz-share__fallback" data-copy-fallback readonly rows="3" hidden aria-label="コピー用の文面"></textarea>
+        <button type="button" class="qz-btn qz-btn--ghost" data-retry>
+          <RotateCcw size={18} aria-hidden="true" />
+          もう一度挑戦する
+        </button>
+      </div>
+
+      <div class="qz-more">
+        <h3 class="qz-more__title">食物栄養学科について、もう少し知る</h3>
+        <ul class="qz-more__list">
+          {quiz.relatedLinks.map((l) => (
+            <li>
+              <a href={l.href} class="qz-more__link">
+                <span class="qz-more__label">{l.label}</span>
+                <span class="qz-more__note">{l.note}</span>
+                <ChevronRight size={16} aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="qz-cta">
+          <a
+            href={OFFICIAL_LINKS.openCampus}
+            class="qz-btn qz-btn--primary"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-ga-click="quiz_result_open_campus"
+          >オープンキャンパスに申し込む</a>
+          <a
+            href={OFFICIAL_LINKS.request}
+            class="qz-btn qz-btn--outline"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-ga-click="quiz_result_request_material"
+          >資料請求</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  declare function gtag(...args: unknown[]): void
+
+  interface Rank { min: number; max: number; name: string; comment: string }
+  interface Config {
+    gaLabel: string
+    total: number
+    ranks: Rank[]
+    copyUrl: string
+    copyTemplate: string
+  }
+
+  function track(name: string, params: Record<string, unknown>) {
+    if (typeof gtag === 'function') gtag('event', name, params)
+  }
+
+  async function copyText(text: string): Promise<boolean> {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text)
+        return true
+      }
+    } catch {
+      /* アプリ内ブラウザなどで拒否された場合は下のフォールバックへ */
+    }
+    const ta = document.createElement('textarea')
+    ta.value = text
+    ta.setAttribute('readonly', '')
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px'
+    document.body.appendChild(ta)
+    ta.select()
+    ta.setSelectionRange(0, text.length)
+    let ok = false
+    try {
+      ok = document.execCommand('copy')
+    } catch {
+      ok = false
+    }
+    ta.remove()
+    return ok
+  }
+
+  function initQuiz(root: HTMLElement) {
+    const cfgEl = root.querySelector('[data-quiz-config]')
+    if (!cfgEl) return
+    const cfg: Config = JSON.parse(cfgEl.textContent || '{}')
+
+    const stage = root.querySelector<HTMLElement>('[data-quiz-stage]')!
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-q-panel]'))
+    const progress = root.querySelector<HTMLElement>('[data-quiz-progress]')!
+    const progressNow = root.querySelector<HTMLElement>('[data-progress-now]')!
+    const progressBar = root.querySelector<HTMLElement>('[data-progress-bar]')!
+    const progressFill = root.querySelector<HTMLElement>('[data-progress-fill]')!
+    const result = root.querySelector<HTMLElement>('[data-result]')!
+    const copyMsg = root.querySelector<HTMLElement>('[data-copy-msg]')!
+    const copyFallback = root.querySelector<HTMLTextAreaElement>('[data-copy-fallback]')!
+
+    let current = 0
+    let score = 0
+    let answers: boolean[] = []
+
+    const scrollToStage = () => stage.scrollIntoView({ block: 'start' })
+
+    function setProgress(n: number) {
+      progressNow.textContent = String(n)
+      progressBar.setAttribute('aria-valuenow', String(n))
+      progressFill.style.width = `${(n / cfg.total) * 100}%`
+    }
+
+    function showPanel(index: number) {
+      panels.forEach((p, i) => { p.hidden = i !== index })
+      setProgress(index + 1)
+      scrollToStage()
+      panels[index].querySelector<HTMLElement>('.qz-q__text')?.focus({ preventScroll: true })
+    }
+
+    function rankFor(s: number): Rank {
+      return cfg.ranks.find((r) => s >= r.min && s <= r.max) || cfg.ranks[0]
+    }
+
+    function showResult() {
+      panels.forEach((p) => { p.hidden = true })
+      progress.hidden = true
+      result.hidden = false
+
+      const rank = rankFor(score)
+      root.querySelector<HTMLElement>('[data-result-score]')!.textContent = String(score)
+      root.querySelector<HTMLElement>('[data-result-rank]')!.textContent = rank.name
+      root.querySelector<HTMLElement>('[data-result-comment]')!.textContent = rank.comment
+      root.querySelectorAll<HTMLElement>('.qz-card__dot').forEach((dot, i) => {
+        dot.classList.toggle('is-correct', answers[i] === true)
+      })
+      scrollToStage()
+      result.querySelector<HTMLElement>('.qz-result__title')?.focus({ preventScroll: true })
+      track('quiz_complete', { event_label: cfg.gaLabel, value: score })
+    }
+
+    function pick(panel: HTMLElement, pickedIndex: number) {
+      if (panel.dataset.done) return
+      panel.dataset.done = '1'
+      const answerIndex = Number(panel.dataset.answer)
+      const isCorrect = pickedIndex === answerIndex
+
+      if (current === 0) track('quiz_start', { event_label: cfg.gaLabel })
+
+      answers[current] = isCorrect
+      if (isCorrect) score++
+
+      panel.querySelectorAll<HTMLButtonElement>('.qz-choice').forEach((btn) => {
+        const idx = Number(btn.dataset.choice)
+        btn.disabled = true
+        const verdict = btn.querySelector<HTMLElement>('.qz-choice__verdict')
+        if (idx === answerIndex) {
+          btn.classList.add('is-correct')
+          if (verdict) verdict.textContent = '正解'
+        } else if (idx === pickedIndex) {
+          btn.classList.add('is-wrong')
+          if (verdict) verdict.textContent = '不正解'
+        } else {
+          btn.classList.add('is-dim')
+        }
+      })
+
+      const fb = panel.querySelector<HTMLElement>('[data-feedback]')!
+      const verdictEl = fb.querySelector<HTMLElement>('[data-verdict]')!
+      verdictEl.textContent = isCorrect ? '正解！' : '惜しい、不正解です'
+      verdictEl.classList.toggle('is-correct', isCorrect)
+      verdictEl.classList.toggle('is-wrong', !isCorrect)
+      fb.hidden = false
+      fb.scrollIntoView({ block: 'start' })
+      fb.focus({ preventScroll: true })
+    }
+
+    function reset() {
+      current = 0
+      score = 0
+      answers = []
+      panels.forEach((p) => {
+        delete p.dataset.done
+        p.querySelectorAll<HTMLButtonElement>('.qz-choice').forEach((btn) => {
+          btn.disabled = false
+          btn.classList.remove('is-correct', 'is-wrong', 'is-dim')
+          const v = btn.querySelector<HTMLElement>('.qz-choice__verdict')
+          if (v) v.textContent = ''
+        })
+        const fb = p.querySelector<HTMLElement>('[data-feedback]')
+        if (fb) fb.hidden = true
+      })
+      result.hidden = true
+      copyMsg.hidden = true
+      copyFallback.hidden = true
+      progress.hidden = false
+      showPanel(0)
+    }
+
+    panels.forEach((panel) => {
+      panel.querySelectorAll<HTMLButtonElement>('.qz-choice').forEach((btn) => {
+        btn.addEventListener('click', () => pick(panel, Number(btn.dataset.choice)))
+      })
+      panel.querySelector('[data-next]')?.addEventListener('click', () => {
+        if (current < panels.length - 1) {
+          current++
+          showPanel(current)
+        } else {
+          showResult()
+        }
+      })
+    })
+
+    root.querySelector('[data-retry]')?.addEventListener('click', reset)
+
+    root.querySelector('[data-share-line]')?.addEventListener('click', () => {
+      track('quiz_share', { event_label: `${cfg.gaLabel}_line`, value: score })
+    })
+
+    root.querySelector('[data-share-copy]')?.addEventListener('click', async () => {
+      track('quiz_share', { event_label: `${cfg.gaLabel}_copy`, value: score })
+      const text = `${cfg.copyTemplate.replace('{total}', String(cfg.total)).replace('{score}', String(score))} ${cfg.copyUrl}`
+      const ok = await copyText(text)
+      copyMsg.hidden = false
+      if (ok) {
+        copyMsg.textContent = 'コピーしました（インスタDMやストーリーズに貼れます）'
+        copyFallback.hidden = true
+      } else {
+        copyMsg.textContent = '自動でコピーできませんでした。下の文面を長押ししてコピーしてください。'
+        copyFallback.value = text
+        copyFallback.hidden = false
+        copyFallback.focus()
+        copyFallback.select()
+      }
+    })
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-quiz-root]').forEach(initQuiz)
+</script>

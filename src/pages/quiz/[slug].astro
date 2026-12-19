@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import QuizPage from '../../components/QuizPage.astro'
+import { QUIZZES, getQuiz } from '../../data/quizzes/index.ts'
+
+export function getStaticPaths() {
+  return QUIZZES.map((q) => ({ params: { slug: q.slug } }))
+}
+
+const quiz = getQuiz(Astro.params.slug)!
+---
+
+<BaseLayout>
+  <QuizPage quiz={quiz} />
+</BaseLayout>

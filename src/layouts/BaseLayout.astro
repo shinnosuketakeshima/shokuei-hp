@@ -23,6 +23,7 @@ if (!meta) {
 }
 
 const url = `${BASE_URL}${pathname}`
+const ogImage = `${BASE_URL}${meta.ogImage ?? '/og-image.jpg'}`
 const keywords = metaOverride ? null : getKeywords(pathname)
 const pageJsonLd = buildPageJsonLd(pathname, meta)
 const breadcrumbJsonLd = metaOverride ? null : buildBreadcrumbJsonLd(pathname, meta.title)
@@ -92,14 +93,14 @@ const orgJsonLd = {
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:type" content={meta.ogType ?? 'website'} />
     <meta property="og:locale" content="ja_JP" />
-    <meta property="og:image" content="https://shokuei-hp.web.app/og-image.jpg" />
+    <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={meta.title} />
     <meta name="twitter:description" content={meta.description} />
-    <meta name="twitter:image" content="https://shokuei-hp.web.app/og-image.jpg" />
+    <meta name="twitter:image" content={ogImage} />
 
     <meta name="geo.position" content="35.8193;139.6291" />
     <meta name="ICBM" content="35.8193, 139.6291" />

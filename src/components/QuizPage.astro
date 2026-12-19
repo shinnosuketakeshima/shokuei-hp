@@ -1,0 +1,22 @@
+---
+import QuizFlow from './quiz/QuizFlow.astro'
+import type { QuizDefinition } from '../data/quizzes/types'
+
+interface Props {
+  quiz: QuizDefinition
+}
+
+const { quiz } = Astro.props
+---
+
+<div class="qz-page">
+  <div class="qz-wrap">
+    <header class="qz-head">
+      <p class="qz-head__eyebrow">{quiz.eyebrow}</p>
+      <h1 class="qz-head__title">{quiz.title}</h1>
+      <p class="qz-head__lead">{quiz.lead}</p>
+    </header>
+    <QuizFlow quiz={quiz} />
+    <p class="qz-back"><a href="/quiz">クイズ一覧へ</a></p>
+  </div>
+</div>

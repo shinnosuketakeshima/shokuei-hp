@@ -1,6 +1,8 @@
 // 全ルートのメタ情報（旧 App.jsx PAGE_META / keywordsMap の逐語移植）。
 // 新ページ追加時は src/pages/ にファイルを作り、ここに1エントリ追加するだけでよい。
 // BaseLayout が未登録パスをビルドエラーにするため、旧「4箇所同期」は不要になった。
+import { QUIZZES } from './quizzes/index.ts'
+
 export const PAGE_META = {
   '/': {
     title: '管理栄養士を目指せる食物栄養学科のリアル｜十文字学園女子大学',
@@ -277,9 +279,22 @@ export const PAGE_META = {
     description: '十文字学園女子大学 食物栄養学科・竹嶋伸之輔学科長からのメッセージ。管理栄養士という資格に何を託し、どんな学生を育てたいのか。学科が目指す教育の姿を綴ります。',
     ogType: 'article',
   },
+  '/quiz': {
+    title: '管理栄養士・食の常識 1分クイズ | 十文字学園女子大学 食物栄養学科',
+    description: '管理栄養士が学ぶ栄養学・生理学の知識から出題する、1分で解ける食と栄養のクイズ集。受験生・部活生のための食と栄養など、テーマ別に楽しめます。',
+    ogType: 'website',
+  },
+  ...Object.fromEntries(
+    QUIZZES.map((q) => [
+      `/quiz/${q.slug}`,
+      { title: q.seo.title, description: q.seo.description, ogType: 'website', ogImage: q.seo.ogImage },
+    ])
+  ),
 }
 
 const keywordsMap = {
+  '/quiz': '管理栄養士 クイズ,食と栄養 クイズ,栄養 クイズ,食物栄養学科 クイズ,1分クイズ',
+  ...Object.fromEntries(QUIZZES.map((q) => [`/quiz/${q.slug}`, q.seo.keywords])),
   '/': '管理栄養士,栄養士,食物栄養学科,十文字学園女子大学,埼玉県,新座市,食と栄養,大学進学,管理栄養士 大学,栄養士 大学',
   '/support': '管理栄養士 国家試験,国試対策,合格率,管理栄養士 勉強,受験対策,模擬試験',
   '/qualifications': '管理栄養士 資格,栄養士 資格,第一種衛生管理者,栄養教諭,NR サプリメントアドバイザー,ダブルライセンス',

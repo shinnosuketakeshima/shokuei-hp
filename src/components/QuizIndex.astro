@@ -1,0 +1,26 @@
+---
+import { ChevronRight } from '@lucide/astro'
+import { QUIZZES } from '../data/quizzes/index.ts'
+---
+
+<div class="qz-page">
+  <div class="qz-wrap">
+    <header class="qz-head">
+      <p class="qz-head__eyebrow">十文字学園女子大学 食物栄養学科</p>
+      <h1 class="qz-head__title">管理栄養士・食の常識 1分クイズ</h1>
+      <p class="qz-head__lead">管理栄養士が学ぶ栄養学・生理学の知識から出題する、1分で解ける食と栄養のクイズです。ログインや入力は不要です。</p>
+    </header>
+    <ul class="qz-list">
+      {QUIZZES.map((q) => (
+        <li>
+          <a href={`/quiz/${q.slug}`} class="qz-list__card">
+            <span class="qz-list__meta">全{q.questions.length}問・約1分</span>
+            <span class="qz-list__title">{q.title.replace(/（全\d+問）$/, '')}</span>
+            <span class="qz-list__summary">{q.cardSummary}</span>
+            <span class="qz-list__go">挑戦する <ChevronRight size={16} aria-hidden="true" /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
