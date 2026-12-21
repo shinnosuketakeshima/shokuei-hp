@@ -48,6 +48,7 @@ const columns = STATIC_NEWS
           return (
             <div data-columns-item data-columns-tag={c.tag}>
               <a href={c.href || '/'} class="column-card">
+                {c.image && <img src={c.image} alt="" class="card-thumb" loading="lazy" decoding="async" />}
                 <div class="column-card__top">
                   <span class={`column-card__badge column-card__badge--${isStudent ? 'student' : 'faculty'}`}>
                     <Icon size={13} aria-hidden="true" />

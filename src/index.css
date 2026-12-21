@@ -6789,3 +6789,13 @@ html.js [data-reveal].is-visible {
 @media (prefers-reduced-motion: reduce) {
   .qz-progress__fill, .qz-choice { transition: none; }
 }
+
+.card-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}

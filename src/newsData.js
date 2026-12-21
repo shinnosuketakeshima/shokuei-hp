@@ -1,6 +1,7 @@
 export const STATIC_NEWS = [
   {
     id: 'col9',
+    image: '/news/col9.webp',
     date: '2026.12.19',
     tag: '学生コラム',
     type: 'column',

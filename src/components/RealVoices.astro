@@ -78,6 +78,7 @@ const TABS = [
         {columns.map((c) => (
           <article class="real-column">
             <a href={c.href} class="real-column__link" aria-label={`${c.title} を読む`}>
+              {c.image && <img src={c.image} alt="" class="card-thumb" loading="lazy" decoding="async" />}
               <div class="real-column__meta">
                 <span class="real-column__date">{c.date}</span>
                 <span class={`news-tag news-tag--${c.type}`}>{c.tag}</span>
