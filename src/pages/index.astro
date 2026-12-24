@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro'
 import HeroBg from '../top.jpg'
 import Hero from '../components/Hero.astro'
+import AdmissionBanners from '../components/AdmissionBanners.astro'
 import UpcomingEvents from '../components/UpcomingEvents.astro'
 import AudienceGuide from '../components/AudienceGuide.astro'
 import StatsBar from '../components/StatsBar.astro'
@@ -28,6 +29,7 @@ import SNSSection from '../components/SNSSection.astro'
 <BaseLayout>
   <link slot="head" rel="preload" as="image" href={HeroBg.src} />
   <Hero />
+  <AdmissionBanners />
   <UpcomingEvents />
   <AudienceGuide />
   <StatsBar />

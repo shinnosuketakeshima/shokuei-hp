@@ -63,6 +63,7 @@ const isHome = ['', '/', '/index'].includes(Astro.url.pathname.replace(/\.html$/
       </div>
 
       <a href="/labs" class="header__nav-link">研究室</a>
+      <a href="/apply" class="header__nav-link" data-ga-click="nav_apply">入試・出願</a>
 
       {MENU_CATEGORIES.map(cat => (
         <div class="header__cat-wrap" data-key={cat.key}>

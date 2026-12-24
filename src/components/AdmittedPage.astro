@@ -1,0 +1,184 @@
+---
+import { ArrowRight, ChevronRight, Home } from '@lucide/astro'
+import { OFFICIAL_LINKS } from '../data/officialLinks.js'
+
+const INSTAGRAM = 'https://www.instagram.com/jumonji_shokuei/'
+
+const FLOW = [
+  { title: '入学手続', body: '手続の期限・方法・必要書類は、大学公式ページで最新の情報をご確認ください。', href: OFFICIAL_LINKS.admission, label: '大学公式で確認する', external: true },
+  { title: '入学前の準備', body: '入学前に必要な準備や課題の案内は、大学からの送付物と公式ページでお知らせします。', href: OFFICIAL_LINKS.admission, label: '大学公式で確認する', external: true },
+  { title: '入学式', body: '日時・会場などの案内は、大学公式からのお知らせをご確認ください。', href: OFFICIAL_LINKS.university, label: '大学公式サイト', external: true },
+  { title: '1年前期のスタート', body: '1年次から、講義に加えて実験・実習がはじまります。学科の学びの全体像はこちら。', href: '/features', label: '学科の特色を見る', external: false },
+]
+
+const DAYS = ['月', '火', '水', '木', '金']
+const PERIODS = ['1限', '2限', '3限', '4限', '5限']
+// practical: true の枠は「実験・実習」として色分け表示する
+const TIMETABLE = PERIODS.map((p) => ({
+  period: p,
+  cells: DAYS.map(() => ({ name: null as string | null, practical: false })),
+}))
+
+const QUALS = [
+  { name: '管理栄養士（国家試験受験資格）', note: '卒業時に国家試験の受験資格が得られます。' },
+  { name: '第一種衛生管理者', note: '免許試験の免除に必要な科目を履修できます。' },
+  { name: '栄養士', note: '指定科目の履修で、卒業と同時に取得できます。' },
+  { name: '栄養教諭一種免許状', note: '所定の教職課程を修了した場合に取得できます。' },
+  { name: 'NR・サプリメントアドバイザー／社会福祉主事（任用資格）／司書', note: '詳しくは取得資格のページをご覧ください。' },
+]
+
+const VOICES = [1, 2, 3]
+
+const FAQS = [
+  '化学や生物が苦手でも大丈夫ですか？',
+  '併願している大学と迷っています。決め手は何ですか？',
+  'アルバイトはできますか？',
+  '実験・実習は大変ですか？',
+  '入学前にやっておくべきことはありますか？',
+]
+---
+
+<div class="lab-page">
+  <div class="container">
+
+    <div class="lab-page__header">
+      <p class="lab-page__eyebrow">合格した人へ</p>
+      <h1 class="lab-page__title">合格、<span style="color: var(--terracotta-dark);">おめでとうございます。</span></h1>
+      <p class="lab-page__subtitle">
+        入学手続を前に迷っている方（他の大学と併願している方も）が、「ここで学ぶ」と決めるときに見てほしい情報をまとめました。
+      </p>
+    </div>
+
+    <div class="lab-page__content">
+
+      <section class="lab-section">
+        <h2 class="lab-section__title">学科長からのメッセージ</h2>
+        <div class="adm-message">
+          <!-- TODO: 竹嶋確認 学科長からの一言（本文） -->
+          <p class="adm-todo">学科長 竹嶋からのメッセージ（準備中）</p>
+        </div>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">入学までの流れ</h2>
+        <p class="lab-section__body">日程や期限は年度ごとに変わります。ここには日付を載せていませんので、必ず大学公式の案内でご確認ください。</p>
+        <!-- TODO: 竹嶋確認 入学前準備・入学式の公式リンク先（現在は入試情報ページ／大学トップを仮置き） -->
+        <div class="lab-timeline">
+          {FLOW.map((s, i) => (
+            <div class="lab-timeline__step" data-reveal="left" style={`--reveal-delay: ${i * 0.06}s`}>
+              <div class="lab-timeline__num">{i + 1}</div>
+              <div class="lab-timeline__content">
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+                <p>
+                  <a
+                    href={s.href}
+                    {...(s.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    data-ga-click={i === 0 ? 'admitted_procedure' : undefined}
+                  >{s.label} →</a>
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">1年生の1週間</h2>
+        <p class="lab-section__body">
+          食物栄養学科の1年生は、講義だけでなく実験・実習が時間割に入ります。（時間割の例は準備中です）
+        </p>
+        <!-- TODO: 竹嶋確認 時間割の例（科目名・曜日・実験実習の枠） -->
+        <div class="adm-table-wrap">
+          <table class="adm-table adm-table--timetable">
+            <thead>
+              <tr>
+                <th scope="col"><span class="sr-only">時限</span></th>
+                {DAYS.map((d) => <th scope="col">{d}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {TIMETABLE.map((row) => (
+                <tr>
+                  <th scope="row">{row.period}</th>
+                  {row.cells.map((c) => (
+                    <td class={c.practical ? 'is-practical' : undefined}>{c.name ?? '—'}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="adm-legend"><span class="adm-legend__chip" aria-hidden="true"></span>色つきの枠が実験・実習です。</p>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">4年間でできるようになること</h2>
+        <p class="lab-section__body">卒業をめざして取得・受験資格が得られる資格の一覧です。</p>
+        <ul class="adm-list">
+          {QUALS.map((q) => (
+            <li><strong>{q.name}</strong><span>{q.note}</span></li>
+          ))}
+        </ul>
+        <p><a href="/qualifications" class="adm-textlink">取得資格のページで詳しく見る →</a></p>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">在学生の声</h2>
+        <div class="adm-voices">
+          {VOICES.map((n) => (
+            <div class="adm-voice">
+              <!-- TODO: 竹嶋確認 在学生の声{n}（学年・出身地・ひとこと） -->
+              <p class="adm-voice__meta">○年生・○○県出身</p>
+              <p class="adm-todo">ひとこと（準備中）</p>
+            </div>
+          ))}
+        </div>
+        <p><a href="/voices" class="adm-textlink">学生の声をもっと読む →</a></p>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">一人暮らしを考えている人へ</h2>
+        <a href="/living-alone" class="adm-linkcard" data-ga-click="admitted_living_alone">
+          <Home size={22} aria-hidden="true" />
+          <span class="adm-linkcard__text">
+            <strong>一人暮らし費用シミュレーター</strong>
+            <span>学生寮とアパートのコストを、4年間の総額で比べられます。</span>
+          </span>
+          <ChevronRight size={18} aria-hidden="true" />
+        </a>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">よくある質問</h2>
+        <div class="adm-faq">
+          {FAQS.map((q) => (
+            <details class="adm-faq__item">
+              <summary>{q}</summary>
+              <!-- TODO: 竹嶋確認 回答「{q}」 -->
+              <p class="adm-todo">回答（準備中）</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <div class="sn-cta-banner">
+          <p class="sn-cta-banner__eyebrow">十文字学園女子大学 食物栄養学科</p>
+          <h2 class="sn-cta-banner__title">一緒に学べる日を、<br />楽しみにしています。</h2>
+          <div class="sn-cta-banner__buttons">
+            <a href={OFFICIAL_LINKS.admission} target="_blank" rel="noopener noreferrer" class="sn-cta-btn sn-cta-btn--primary" data-ga-click="admitted_procedure">
+              入学手続について（大学公式）
+              <ChevronRight size={16} aria-hidden="true" />
+            </a>
+            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" class="sn-cta-btn sn-cta-btn--secondary" data-ga-click="admitted_instagram">
+              学科の公式Instagram
+              <ChevronRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>

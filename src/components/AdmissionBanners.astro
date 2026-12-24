@@ -1,0 +1,30 @@
+---
+import { ArrowRight } from '@lucide/astro'
+
+const BANNERS = [
+  {
+    href: '/admitted',
+    eyebrow: '合格した人へ',
+    title: '入学までの流れと、1年生の1週間',
+    ga: 'top_banner_admitted',
+  },
+  {
+    href: '/apply',
+    eyebrow: 'これから出願する人へ',
+    title: '入試方式の選び方と、食物栄養学科を選ぶ理由',
+    ga: 'top_banner_apply',
+  },
+]
+---
+
+<section class="adm-banners" aria-label="入試・出願のご案内">
+  <div class="container adm-banners__inner">
+    {BANNERS.map((b) => (
+      <a href={b.href} class="adm-banner" data-ga-click={b.ga}>
+        <span class="adm-banner__eyebrow">{b.eyebrow}</span>
+        <span class="adm-banner__title">{b.title}</span>
+        <ArrowRight size={18} class="adm-banner__arrow" aria-hidden="true" />
+      </a>
+    ))}
+  </div>
+</section>

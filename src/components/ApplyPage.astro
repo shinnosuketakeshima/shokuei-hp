@@ -1,0 +1,149 @@
+---
+import { ChevronRight } from '@lucide/astro'
+import { OFFICIAL_LINKS } from '../data/officialLinks.js'
+
+const METHODS = [
+  { name: '一般選抜（2科目型）' },
+  { name: '一般選抜（ベスト1型）' },
+  { name: '共通テスト利用' },
+]
+
+const REASONS = [
+  {
+    title: '管理栄養士をめざせる',
+    body: '本学科は管理栄養士養成課程です。卒業時に管理栄養士国家試験の受験資格が得られます。',
+    link: '/how-to-become',
+    linkLabel: '管理栄養士になるには',
+  },
+  {
+    title: '実験・実習が充実',
+    body: '講義だけでなく、実験・実習を通して現場で使える力を身につけます。',
+    link: '/features',
+    linkLabel: '学科の特色を見る',
+  },
+  {
+    title: '少人数のゼミ',
+    body: '募集定員は78名。3・4年次には研究室（ゼミ）に所属し、教員の指導を近い距離で受けられます。',
+    link: '/labs',
+    linkLabel: '研究室の一覧を見る',
+  },
+]
+
+const SEMINARS = [
+  { title: '牛の遺伝子と抗病性', body: '牛のウイルス感染と遺伝子の関係を調べる研究です。', href: '/lab-takeshima' },
+  { title: 'プルーン味噌の開発', body: 'プルーンと味噌を組み合わせた、減塩に役立つ調味料の研究です。', href: '/takeshima-prune-report' },
+  { title: '桑の葉あんぱんと血糖値', body: '桑の葉を使ったあんぱんが食後の血糖値にどう影響するかを調べています。', href: null },
+]
+---
+
+<div class="lab-page">
+  <div class="container">
+
+    <div class="lab-page__header">
+      <p class="lab-page__eyebrow">これから出願する人へ</p>
+      <h1 class="lab-page__title">これから出願を<span style="color: var(--terracotta-dark);">考えている人へ</span></h1>
+      <p class="lab-page__subtitle">
+        年明けからでも出願できる入試があります。入試方式の選び方と、食物栄養学科を選ぶ理由を1ページにまとめました。
+      </p>
+    </div>
+
+    <div class="lab-page__content">
+
+      <section class="lab-section">
+        <h2 class="lab-section__title">入試方式の選び方</h2>
+        <p class="lab-section__body">
+          日程・科目・出願期間は年度ごとに変わるため、ここには載せていません。各方式の最新情報は、大学公式の入試情報ページでご確認ください。
+        </p>
+        <!-- TODO: 竹嶋確認 各方式の「こんな人に向いている」。方式ごとの個別ページURLがあれば差し替え（現在は入試情報トップ） -->
+        <div class="adm-table-wrap">
+          <table class="adm-table">
+            <thead>
+              <tr><th scope="col">入試方式</th><th scope="col">こんな人に向いている</th><th scope="col">公式ページ</th></tr>
+            </thead>
+            <tbody>
+              {METHODS.map((m) => (
+                <tr>
+                  <th scope="row">{m.name}</th>
+                  <td><span class="adm-todo">準備中</span></td>
+                  <td><a href={OFFICIAL_LINKS.admission} target="_blank" rel="noopener noreferrer">入試情報 →</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">食物栄養学科を選ぶ理由</h2>
+        <!-- TODO: 竹嶋確認 各カードに載せる実績の数字（国家試験合格率・就職実績など） -->
+        <div class="adm-cards">
+          {REASONS.map((r, i) => (
+            <div class="adm-card" data-reveal style={`--reveal-delay: ${i * 0.08}s`}>
+              <h3>{r.title}</h3>
+              <p>{r.body}</p>
+              <a href={r.link} class="adm-textlink">{r.linkLabel} →</a>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">ゼミの研究例</h2>
+        <div class="adm-cards">
+          {SEMINARS.map((s) => (
+            <div class="adm-card">
+              <!-- TODO: 竹嶋確認 「{s.title}」の写真 -->
+              <div class="adm-photo" role="img" aria-label="写真準備中">写真準備中</div>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+              {s.href
+                ? <a href={s.href} class="adm-textlink">くわしく読む →</a>
+                : <span class="adm-todo">紹介ページ準備中<!-- TODO: 竹嶋確認 桑の葉あんぱんの紹介ページ・リンク先 --></span>}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">似た学科との違い</h2>
+        <p class="lab-section__body">
+          同じ人間生活学部には、健康栄養学科・食品開発学科があります。学科ごとの違いは、今後くわしい比較ページにまとめる予定です。
+        </p>
+        <!-- TODO: 竹嶋確認 健康栄養学科・食品開発学科との違い（簡易版） -->
+        <p class="adm-todo">3学科の違い（準備中）</p>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">出願前の相談</h2>
+        <p class="lab-section__body">
+          出願前に、個別相談やオープンキャンパスで直接質問できます。次回のオープンキャンパスは<strong>2027年3月21日（日）</strong>です。申込・詳細は大学公式の予約ページからお願いします。
+        </p>
+        <p>
+          <a href={OFFICIAL_LINKS.openCampus} target="_blank" rel="noopener noreferrer" class="adm-textlink" data-ga-click="apply_open_campus">オープンキャンパスの予約ページ（大学公式）→</a>
+        </p>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <div class="sn-cta-banner">
+          <p class="sn-cta-banner__eyebrow">十文字学園女子大学 食物栄養学科</p>
+          <h2 class="sn-cta-banner__title">出願の前に、<br />まずは情報を集めましょう。</h2>
+          <div class="sn-cta-banner__buttons">
+            <a href={OFFICIAL_LINKS.admission} target="_blank" rel="noopener noreferrer" class="sn-cta-btn sn-cta-btn--primary" data-ga-click="apply_admission_official">
+              入試情報（大学公式）
+              <ChevronRight size={16} aria-hidden="true" />
+            </a>
+            <a href={OFFICIAL_LINKS.request} target="_blank" rel="noopener noreferrer" class="sn-cta-btn sn-cta-btn--secondary" data-ga-click="apply_request_material">
+              資料請求
+              <ChevronRight size={16} aria-hidden="true" />
+            </a>
+            <a href={OFFICIAL_LINKS.openCampus} target="_blank" rel="noopener noreferrer" class="sn-cta-btn sn-cta-btn--secondary" data-ga-click="apply_open_campus">
+              オープンキャンパス
+              <ChevronRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
