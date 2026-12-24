@@ -10,7 +10,7 @@ export default defineConfig({
   build: { format: 'file' },
   // カットオーバー（Phase 5）までは旧Viteビルド（dist/）と分離する
   outDir: './dist-astro',
-  integrations: [react(), sitemap()],
+  integrations: [react(), sitemap({ filter: (page) => !page.includes('/student-column-10') })],
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
   vite: { plugins: [tailwindcss()] },
 })
