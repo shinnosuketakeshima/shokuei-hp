@@ -1,64 +1,39 @@
 ---
-import {
-  ArrowLeft,
-  Dna,
-  Globe2,
-  ShieldCheck,
-  Microscope,
-  HeartHandshake,
-  CheckCircle2,
-  Quote,
-} from '@lucide/astro'
+import { ArrowLeft, Dna, FlaskConical, Wheat } from '@lucide/astro'
+import { OFFICIAL_LINKS } from '../data/officialLinks.js'
 
 const RESEARCH_THEMES = [
   {
     icon: Dna,
     tag: 'テーマ 01',
-    title: '同じウイルスなのに、なぜ違う？「個体差」を遺伝子から解き明かす',
-    body: '同じBLVに感染しても、ウイルス量や発症リスクは牛ごとに大きく違います。私たちは「宿主側の遺伝子（BoLA-DRB3）」に注目し、感染症の "個性" の正体を解析しています。',
+    title: 'ウシの遺伝子と抗病性',
+    paras: [
+      '牛伝染性リンパ腫ウイルス（BLV）に感染しても、すべての牛が発症するわけではありません。ウイルスの量や病気へのなりやすさには、牛ごとに差があります。この差に関わる遺伝子として、ウシ白血球抗原（BoLA。免疫がウイルスなどを見分けるときに働く遺伝子群）に注目し、型の違い（多型）とBLVへのかかりやすさ・かかりにくさの関係を調べています。',
+      'あわせて、ロングリードシーケンシング（長いDNAの断片をそのまま読む技術）によるBoLA領域の構造解析、タンパク質言語モデル（アミノ酸配列のパターンを学習したAIモデル）を使ったBoLA-DRB3アレルの解析に取り組んでいます。全国和牛登録協会などと連携した、和牛の遺伝子タイピングも進めています。',
+    ],
+    photo: '写真・図の候補：BoLA遺伝子の領域を示す模式図、または実験室でのDNA解析の様子',
   },
   {
-    icon: Globe2,
+    icon: FlaskConical,
     tag: 'テーマ 02',
-    title: '世界中の牛からウイルスを追跡！国際共同で挑む分子疫学',
-    body: '世界各地のBLV流行状況と遺伝子型の分布を調査。南米のフィールド試料から新たな「第9遺伝子型」を発見するなど、国際共同研究をリードしています。',
+    title: 'プルーンみその開発',
+    paras: [
+      'カリフォルニアプルーンを使った発酵調味料の開発です。発酵（微生物のはたらきで食品が変化すること）の過程で、色・香り・味・微生物がどう変わるかを観察しています。酸味やうま味があると、塩を控えても物足りなさを感じにくいという考えから、減塩に役立つ調味料になるかを探っています。清原花南先生との共同研究です。',
+      '現時点で、効果や栄養面の優位性が確認されたわけではありません。比較や成分の分析を通して、これから確かめていきます。',
+    ],
+    photo: '写真・図の候補：熟成中のプルーンみその経過写真（日ごとの色の変化）',
+    link: { href: '/takeshima-prune-report', label: '食品化学新聞への掲載内容を読む' },
   },
   {
-    icon: ShieldCheck,
+    icon: Wheat,
     tag: 'テーマ 03',
-    title: '自分たちで開発！次世代の検査キットとワクチン',
-    body: '超高感度な定量法「BLV-CoCoMo-qPCR法」や、感受性の高い牛をターゲットにした「VLP（ウイルス様粒子）ワクチン」など、現場で本当に使える感染制御技術を開発しています。',
-  },
-  {
-    icon: Microscope,
-    tag: 'テーマ 04',
-    title: 'ウイルスはどこに「住みつく」？がんが生まれる起点を探る',
-    body: 'プロウイルスがゲノムのどこに組み込まれるかを網羅的に解析。リンパ腫発症に関わる宿主遺伝子クラスターを発見するなど、がんの発症メカニズムに迫ります。',
-  },
-  {
-    icon: HeartHandshake,
-    tag: 'テーマ 05',
-    title: '「家畜の健康」と「人の食」をつなぐ — One Health 研究',
-    body: '日本のヒト検体ではBLV感染の証拠は見られないことを報告するなど、獣医学と公衆衛生・栄養学を橋渡しする One Health の視点で「食の安全」を見つめます。',
-  },
-]
-
-const LAB_HIGHLIGHTS = [
-  {
-    title: '世界とつながる国際共同研究',
-    body: '南米・アジア・欧米の研究機関と連携し、世界規模のサンプルで研究を進められる環境。グローバルな視点が自然と身につきます。',
-  },
-  {
-    title: '最先端の分子生物学・ゲノム解析',
-    body: 'リアルタイムPCR、次世代シークエンサーを使ったゲノム解析、組換えタンパク質を用いたワクチン開発まで、研究の "現場の手技" を体験できます。',
-  },
-  {
-    title: 'One Health の横断的な学び',
-    body: '獣医ウイルス学 × 公衆衛生 × 食物栄養学。「食卓」と「感染症」を一本の線でつなぐ、ここでしかできない学際的なアプローチ。',
-  },
-  {
-    title: '「なぜ？」を科学する観察眼',
-    body: '同じ条件でも結果が違う——その「？」を放置せず、データで「！」に変える。研究者の基本姿勢が、自然と身につきます。',
+    title: '桑の葉あんぱんの効果検証',
+    paras: [
+      '桑の葉に含まれる1-デオキシノジリマイシン（DNJ）は、糖質を分解する消化酵素のはたらきを抑えることが知られている成分です。この性質に着目し、桑の葉パウダーを生地に練り込んだあんぱんで、食後の血糖値の上がり方を抑えられるかを調べました。株式会社セイシン企業の国産有機桑の葉パウダーを使った企業連携の食品開発企画で、2026年5月に試作を始めました。研究は、食品開発（味・食感・配合量・パンの焼き上がり）と、食品機能性（ヒトによる摂取試験）の2本柱です。',
+      '健常な成人10名が、通常のあんぱんと桑の葉入りあんぱんを食べ比べるクロスオーバー試験（同じ人が両方を別の日に食べて比べる方法）を行い、120分間、15分おきに血糖値を測りました。結果は、血糖値の最大上昇幅も120分後の値も、2つのパンのあいだで有意な差（偶然とは言えない差）がなく、今回の条件では、血糖値の上昇を抑える効果は確認されませんでした。一方で、桑の葉を加えても味への影響は比較的少なく、生地がふんわり焼き上がることが観察されています。',
+      '仮説どおりにならなかった結果も、そのまま科学的に検証します。今後は、焼く前後のDNJの残り方と酵素を抑える活性の測定、配合量の見直し、ヒト試験のやり直し、パンの物性評価を課題としています。',
+    ],
+    photo: '写真・図の候補：桑の葉あんぱんの断面写真、血糖値測定の流れを示す図',
   },
 ]
 
@@ -80,51 +55,18 @@ const PUBLICATIONS = [
       </a>
       <p class="lab-page__eyebrow">十文字学園女子大学 食物栄養学科</p>
       <h1 class="lab-page__title">竹嶋 伸之輔 研究室</h1>
-      <p class="lab-page__subtitle">ウイルスと遺伝子から、“家畜の健康”と“人の食”を守る</p>
+      <p class="lab-page__subtitle">牛の遺伝子から、発酵調味料、パンの研究まで</p>
     </div>
 
     <div class="lab-page__content">
-      {/* ===== Feature Story Hero ===== */}
-      <section class="lab-story-feature" data-reveal>
-        <h2 class="lab-story-feature__title">
-          食物栄養学科で<em>「ウイルス研究」</em>！？<br />
-          ——牛の遺伝子が教えてくれる、<br />
-          感染症と「食の安全」のひみつ
-        </h2>
-        <p class="lab-story-feature__lead">
-          「同じウイルスに感染しても、<strong>発症する牛と発症しない牛がいる</strong>。なぜ？」
-          ——その問いを入口に、世界規模のサンプル解析、ワクチン開発、
-          <strong>One Health の視点</strong>まで。食卓と感染症の意外な関係を、
-          ゲノムレベルで解き明かす研究室です。
-        </p>
-        <div class="lab-story-feature__tags">
-          <span>#One_Health</span>
-          <span>#ゲノム解析</span>
-          <span>#国際共同研究</span>
-          <span>#ワクチン開発</span>
-          <span>#食の安全</span>
-        </div>
-      </section>
-
-      {/* ===== 研究室について ===== */}
       <section class="lab-section" data-reveal>
-        <h2 class="lab-section__title">竹嶋研究室ってどんなところ？</h2>
+        <h2 class="lab-section__title">研究室の紹介</h2>
+        <!-- 写真・図の候補：研究室メンバーと実験室の集合写真（掲載同意と顔のぼかしを確認のうえ） -->
         <p class="lab-section__body">
-          竹嶋研究室では、<strong>ウシ伝染性リンパ腫ウイルス（BLV）</strong>と
-          <strong>ウシ主要組織適合遺伝子複合体（BoLA）</strong>をモデルに、
-          「なぜ同じウイルスに感染しても、発症する牛と発症しない牛がいるのか」
-          という素朴で奥深い問いに取り組んでいます。
-        </p>
-        <p class="lab-section__body">
-          BoLA-DRB3 多型の世界規模解析や、超高感度検査法「BLV-CoCoMo-qPCR」、
-          ウイルス様粒子（VLP）ワクチンの開発を通じて、<strong>現場で使える感染制御戦略</strong>の
-          構築を目指しています。さらに、BLVのゲノム組込み部位の解析や、
-          ヒトへの感染リスク評価まで、One Health の視点から
-          「家畜の健康」と「人の食と健康」をつなぐ研究を展開しています。
+          竹嶋研究室では、解剖学・生理学、分子生物学、家畜遺伝学、マイクロバイオームを土台に、牛の遺伝子の研究と、発酵調味料やパンなどの食品の研究に取り組んでいます。分野は広く見えますが、「なぜ違いが生まれるのか」を、実験とデータで確かめるという姿勢は共通しています。うまくいかなかった結果も、そのまま記録して次の問いにつなげることを大切にしています。
         </p>
       </section>
 
-      {/* ===== 研究テーマ（5 アイコンカード） ===== */}
       <section class="lab-section" data-reveal>
         <h2 class="lab-section__title">研究テーマ</h2>
         <div class="lab-theme-list lab-theme-list--terracotta">
@@ -138,7 +80,9 @@ const PUBLICATIONS = [
                 <div class="lab-theme-card__content">
                   <span class="lab-theme-card__tag">{theme.tag}</span>
                   <h3>{theme.title}</h3>
-                  <p>{theme.body}</p>
+                  {theme.paras.map((t) => <p>{t}</p>)}
+                  <span hidden data-photo-candidate={theme.photo}></span>
+                  {theme.link && <p><a href={theme.link.href}>{theme.link.label} →</a></p>}
                 </div>
               </div>
             )
@@ -147,70 +91,30 @@ const PUBLICATIONS = [
       </section>
 
       <section class="lab-section" data-reveal>
-        <h2 class="lab-section__title">メディア掲載</h2>
+        <h2 class="lab-section__title">学生の活動</h2>
+        <!-- 写真・図の候補：実験中の学生の様子、学会ポスター発表の写真（掲載同意と顔のぼかしを確認のうえ） -->
         <p class="lab-section__body">
-          プルーンと味噌を組み合わせ、減塩に役立つ調味料を探る取り組みが、
-          2026年11月26日付の「食品化学新聞」に掲載されました。
-        </p>
-        <p class="lab-section__body">
-          <a href="/takeshima-prune-report" class="button button--outline">掲載内容の紹介を読む</a>
+          研究室に所属した学生は、テーマに沿って実験を計画し、試料の調製、測定、データの整理までを自分の手で行い、卒業研究にまとめます。結果は、教員や研究室のメンバーと議論しながら読み解きます。学会などで発表する機会もあります。
         </p>
       </section>
 
-      {/* ===== 竹嶋ラボの特徴（チェックマーク一覧） ===== */}
       <section class="lab-section" data-reveal>
-        <h2 class="lab-section__title">竹嶋ラボで身につくこと・出会えるもの</h2>
-        <p class="lab-section__body">
-          「食物栄養学科でウイルス研究？」と驚かれることもありますが、
-          「食」と「感染症」は、One Health の視点で見れば、地続きの世界です。
-          竹嶋研究室で過ごす時間で、こんな経験ができます。
-        </p>
-        <div class="lab-life-highlights lab-life-highlights--terracotta">
-          <p class="lab-life-highlights__lead">竹嶋ラボの「ここがユニーク」</p>
-          <ul>
-            {LAB_HIGHLIGHTS.map((item, i) => (
-              <li data-reveal="left" style={`--reveal-delay: ${i * 0.08}s`}>
-                <CheckCircle2 size={22} aria-hidden="true" />
-                <div>
-                  <strong>{item.title}</strong>
-                  <span>{item.body}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* ===== 研究のコア・クエスチョン（引用カード） ===== */}
-      <section class="lab-section" data-reveal>
-        <div class="lab-quote-card">
-          <Quote size={36} class="lab-quote-card__icon" aria-hidden="true" />
-          <p>
-            なぜ同じウイルスに感染しても、<br />
-            <em>発症する牛と発症しない牛</em>がいるのか？
-          </p>
-          <footer class="lab-quote-card__author">
-            <span class="lab-quote-card__role">竹嶋研究室の核心となる問い</span>
-            <span class="lab-quote-card__name">— from BLV × BoLA Research</span>
-          </footer>
-        </div>
-      </section>
-
-      {/* ===== 教員紹介 ===== */}
-      <section class="lab-section" data-reveal>
-        <h2 class="lab-section__title">教員紹介</h2>
+        <h2 class="lab-section__title">教員プロフィール</h2>
+        <!-- 写真・図の候補：竹嶋教授のポートレート -->
         <div class="lab-pi-profile" data-reveal="scale">
           <p><strong>竹嶋 伸之輔（Takeshima Shinnosuke）</strong></p>
           <p>十文字学園女子大学 人間生活学部 食物栄養学科・教授</p>
           <p>人間生活学部 学部長 / 食物栄養学科 学科長</p>
-          <p><strong>専門分野:</strong> 獣医ウイルス学, 動物遺伝学, 免疫学</p>
-          <p><strong>担当科目:</strong> 解剖生理学, 病原物質・微生物学 など</p>
+          <p><strong>専門分野:</strong> 解剖学・生理学, 分子生物学, 家畜遺伝学, 免疫遺伝学, マイクロバイオーム</p>
+          <p><strong>担当科目:</strong> 解剖生理学, 微生物学実験, 人体の構造と機能および疾病（心理学科）</p>
+          <p><strong>経歴:</strong> 東北大学大学院農学研究科 畜産学専攻（2001年3月 農学博士）。理化学研究所を経て、2018年より現職。</p>
+          <p><strong>兼任先:</strong> 理化学研究所 客員研究員、東京農工大学 感染症未来疫学研究センター 客員教授、東京大学 農学国際専攻 農学共同研究員</p>
+          <p><a href="/lab-takeshima-profile">経歴・受賞・活動のまとめを見る →</a></p>
         </div>
       </section>
 
-      {/* ===== 代表的な論文 ===== */}
       <section class="lab-section" data-reveal>
-        <h2 class="lab-section__title">代表的な論文</h2>
+        <h2 class="lab-section__title">これまでの主な論文</h2>
         <ul class="lab-publication-list">
           {PUBLICATIONS.map((pub, i) => (
             <li data-reveal="left" style={`--reveal-delay: ${i * 0.05}s`}>
@@ -218,6 +122,20 @@ const PUBLICATIONS = [
             </li>
           ))}
         </ul>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">研究室への参加を考えている学生へ</h2>
+        <!-- 写真・図の候補：研究室の入口、または実験室の全景 -->
+        <p class="lab-section__body">
+          【要確認】求める学生像（知識・経験の前提、意欲など）
+        </p>
+        <p class="lab-section__body">
+          研究室の様子は、オープンキャンパスで直接ご覧いただけます。ご相談は、大学公式サイトの案内からお願いします。【要確認】研究室見学・個別相談の受付方法
+        </p>
+        <p class="lab-section__body">
+          <a href={OFFICIAL_LINKS.openCampus} class="button button--outline" target="_blank" rel="noopener noreferrer" data-ga-click="lab_takeshima_open_campus">オープンキャンパスの案内（大学公式）</a>
+        </p>
       </section>
     </div>
   </div>

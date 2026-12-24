@@ -1,0 +1,189 @@
+---
+import { ArrowLeft, Dna, FlaskConical, Wheat, ExternalLink } from '@lucide/astro'
+
+const FIELDS = ['解剖学・生理学', '分子生物学', '家畜遺伝学', '免疫遺伝学', 'マイクロバイオーム', 'BLV（牛伝染性リンパ腫ウイルス）']
+
+const THEMES = [
+  { icon: Dna, title: 'ウシの遺伝子と抗病性', body: 'BoLA遺伝子の多型と、BLVへのかかりやすさ・かかりにくさの関係を調べる研究。' },
+  { icon: FlaskConical, title: 'プルーンみその開発', body: 'カリフォルニアプルーンを使った発酵調味料。2026年11月に仕込み、熟成の変化を観察中。' },
+  { icon: Wheat, title: '桑の葉あんぱんの効果検証', body: '企業連携の食品開発。2026年5月の展示会（ifia/HFE JAPAN）で試食を提供。' },
+]
+
+const CAREER = [
+  { year: '1998', title: '理化学研究所（理研）で研究を開始', body: 'ジュニア・リサーチ・アソシエイト、協力研究員を経て、2011年に研究員。2012年からは分子ウイルス学特別研究ユニット（牛白血病ワクチン開発チーム）に所属。' },
+  { year: '2011', title: '東京大学大学院 連携准教授', body: '新領域創成科学研究科 メディカルゲノム専攻。2018年3月まで。' },
+  { year: '2015', title: '十文字学園女子大学 非常勤講師', body: '食物栄養学科で教え始める。' },
+  { year: '2018', title: '十文字学園女子大学 教授', body: '4月に人間生活学部 食物栄養学科の教授に就任。現在は人間生活学部長・食物栄養学科長。10月から理研の客員研究員も務める。' },
+  { year: '現在', title: '兼任・客員', body: '理化学研究所 客員研究員／東京農工大学 感染症未来疫学研究センター 客員教授／東京大学 農学国際専攻 農学共同研究員' },
+]
+
+const AWARDS = [
+  { year: '2018–2019年度', title: '日本獣医学会賞', note: '「ウシ主要組織適合遺伝子クラスⅡの解析と疾患感受性との相関性」', main: true },
+  { year: '2013年', title: '広島県獣医師会 獣医学術中国地区学会 地区学会長賞／日本産業動物獣医学会 九州地区学会長賞' },
+  { year: '2012年', title: '日本組織適合性学会 第22回大会 大会長賞（2件）' },
+  { year: '2011年', title: '日本組織適合性学会 学術奨励賞・最優秀賞' },
+  { year: '2010年', title: '日本畜産学会 Excellent Paper Award' },
+  { year: '2008年', title: '日本獣医学会学術集会 大会長賞（第145回）／動物遺伝育種学会 学会長特別賞（第9回）' },
+  { year: '2005年', title: '日本獣医学会学術集会 大会長賞（第139回）' },
+  { year: '1997年', title: '日本組織適合性学会大会 優秀学術賞（第6回）' },
+]
+
+const SOCIETY = [
+  { label: '日本動物遺伝育種学会', body: '第13期理事（2024年10月〜2026年9月）。2024年度大会では実行委員長、2025年11月29〜30日の第26回大会（十文字学園女子大学 新座キャンパス）では大会長を務め、シンポジウム「匂いと生命システム」の座長もしました。' },
+  { label: '所属学会', body: '日本獣医学会、日本主要組織適合学会、International Society of Animal Genetics（ISAG）、日本動物遺伝育種学会' },
+  { label: 'その他', body: '東京農工大学 感染症未来疫学研究センター 客員教授／東京大学 農学国際専攻 農学共同研究員／大学機関別認証評価の評価員（別府大学担当、2026年度）' },
+]
+
+const GRANTS = [
+  '若手研究(B) 16780210「ウシ主要組織適合遺伝子複合体(MHC)領域のゲノム解析」（2004〜2005）',
+  '若手研究(B) 18780221「ウシ主要組織適合遺伝子領域に存在する疾患責任遺伝子の同定」（2006〜2007）',
+  '若手研究(B) 23780302「感染性牛白血病ウイルスの新規高感度検出法の開発」（2011〜2012）',
+  '基盤研究(C) 25450405「日本在来牛および黒毛和種の比較解析による牛白血病感受性・抵抗性遺伝子の同定」（2013〜2016）',
+  '基盤研究(C) 16K08039「BoLAハプロタイプの多型解析と牛伝染性リンパ腫」（2016〜2019）',
+  '基盤研究(C) 22K11811「妊娠期の葉酸過剰摂取と腸内細菌叢」（分担。代表：金高有里・札幌保健医療大学）',
+  'JST A-STEP「感染性牛白血病ウイルスの定量キット開発」（理化学研究所・株式会社理研ジェネシス）',
+]
+
+const PARTNERS = [
+  { name: '清原 花南', role: '十文字学園女子大学 助手。プルーンみその共同研究' },
+  { name: '株式会社セイシン企業', role: '桑の葉パウダーなど素材の企業連携（桑の葉あんぱん）' },
+  { name: '全国和牛登録協会', role: '和牛の遺伝子タイピングでの連携' },
+  { name: '間 陽子', role: '東京大学農学部 特任教授。BoLA研究での長年の共同研究者' },
+  { name: '金高 有里', role: '札幌保健医療大学。葉酸と腸内細菌の科研費研究' },
+  { name: '中村 禎子', role: '十文字学園女子大学。葉酸と腸内細菌の科研費研究' },
+]
+
+const GRADS = '河村 有理沙・石田 茜子・村川 雪音'
+
+const PAPERS = [
+  'Takeshima S-n. et al. (2001) Immunogenetics 53:74-81 — 塩基配列にもとづき、牛のBoLA-DRB3の新しい型（アレル）を見つけた研究',
+  'Takeshima S-n., Aida Y. (2006) Animal Science Journal 77 — 牛のMHC（BoLA）の構造・機能と、病気へのかかりやすさをまとめた総説',
+  '竹嶋伸之輔・間陽子 (2007) 動物遺伝育種研究 35:51-64 — BoLA領域の多様性と抗病性',
+  'Takeshima S-n. et al. (2009) Journal of Dairy Science 92:2965-2970 — 牛のMHC class II DRB3の新しい型判定法（PCR-SBT法）の確立',
+  'Takeshima S-n. (2013) Frontiers in Microbiology 4:328 — ヒトT細胞白血病ウイルスのモデルとしてのBLVの病気の起こり方',
+  '『獣医免疫学』（緑書房）第6章「獲得免疫におけるMHCと抗原提示細胞」（2015年初版、2018年第2版）',
+  'Takeshima S-n. et al. (2019) Retrovirology 16:14 — BLVのプロウイルス量は、BoLA-DRB3の多型と強く関連することを示した研究',
+  'Lo C-W., Takeshima S-n. et al. (2021) HLA 98(2):132-139 — BoLAのヘテロ接合（父母由来の型が異なる）の利点に関する研究',
+  'Nakatsuchi A. et al. (2022) Pathogens 11(2):210 — BoLA-DRB3多型と、牛乳中のBLVのプロウイルス量・感染性の関係',
+  'Giovambattista G. et al. (2025) HLA 105(2):e70057 — ゼミ卒業生との共著',
+  'Nagata F. et al. (2025) HLA 106(1):e70333 — 環境性連鎖球菌による乳房炎に対する、複数のSNPの影響',
+]
+---
+
+<div class="lab-page">
+  <div class="container">
+    <div class="lab-page__header" data-reveal>
+      <a href="/lab-takeshima" class="lab-page__back-link">
+        <ArrowLeft size={16} />
+        <span>竹嶋研究室に戻る</span>
+      </a>
+      <p class="lab-page__eyebrow">教員プロフィール</p>
+      <h1 class="lab-page__title">竹嶋 伸之輔</h1>
+      <p class="lab-page__subtitle">人間生活学部長・食物栄養学科長／教授　研究と活動のまとめ</p>
+    </div>
+
+    <div class="lab-page__content">
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">専門分野</h2>
+        <!-- 写真・図の候補：竹嶋教授のポートレート（写真は別途用意） -->
+        <ul class="pf-chips">
+          {FIELDS.map((f) => <li>{f}</li>)}
+        </ul>
+        <p class="lab-section__body">
+          東北大学大学院農学研究科 畜産学専攻で学び（2001年3月 農学博士）、理化学研究所での研究を経て、現在は牛の遺伝子の研究と、発酵調味料・パンなどの食品の研究に取り組んでいます。担当科目は、解剖生理学、微生物学実験、人体の構造と機能および疾病（心理学科）です。
+        </p>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">いま取り組んでいる研究</h2>
+        <div class="pf-tiles">
+          {THEMES.map((t, i) => {
+            const Icon = t.icon
+            return (
+              <div class="pf-tile" data-reveal style={`--reveal-delay: ${i * 0.08}s`}>
+                <Icon size={26} aria-hidden="true" />
+                <h3>{t.title}</h3>
+                <p>{t.body}</p>
+              </div>
+            )
+          })}
+        </div>
+        <p class="lab-section__body">このほか、腸内細菌と生活習慣病、おいしさと遺伝子、災害食の開発も、大学公式サイトで研究テーマとして紹介されています。</p>
+        <p><a href="/lab-takeshima" class="pf-link">研究テーマの詳しい紹介を読む →</a></p>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">経歴</h2>
+        <div class="lab-timeline">
+          {CAREER.map((c, i) => (
+            <div class="lab-timeline__step" data-reveal="left" style={`--reveal-delay: ${i * 0.06}s`}>
+              <div class="lab-timeline__num">{c.year}</div>
+              <div class="lab-timeline__content">
+                <h3>{c.title}</h3>
+                <p>{c.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">受賞</h2>
+        <ul class="pf-awards">
+          {AWARDS.map((a) => (
+            <li class={a.main ? 'is-main' : undefined}>
+              <span class="pf-awards__year">{a.year}</span>
+              <span class="pf-awards__body"><strong>{a.title}</strong>{a.note && <em>{a.note}</em>}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">学会・社会での活動</h2>
+        <dl class="pf-dl">
+          {SOCIETY.map((s) => (
+            <div><dt>{s.label}</dt><dd>{s.body}</dd></div>
+          ))}
+        </dl>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">代表的な論文・著書（抜粋）</h2>
+        <ul class="lab-publication-list">
+          {PAPERS.map((p) => <li>{p}</li>)}
+        </ul>
+        <p class="lab-section__body">
+          ゼミの卒業研究の成果が、国際誌「HLA」の2025年2月号に掲載されました（卒業生の{GRADS}さんらとの共著）。業績の全体は researchmap で公開しています。
+        </p>
+        <p>
+          <a href="https://researchmap.jp/read0118029" class="pf-link" target="_blank" rel="noopener noreferrer">researchmap で業績を見る <ExternalLink size={13} aria-hidden="true" style="display:inline;vertical-align:-1px" /></a>
+        </p>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">科研費・研究助成</h2>
+        <ul class="lab-publication-list">
+          {GRANTS.map((g) => <li>{g}</li>)}
+        </ul>
+        <p class="lab-section__body">
+          <a href="https://nrid.nii.ac.jp/nrid/1000060342812/" class="pf-link" target="_blank" rel="noopener noreferrer">KAKEN（研究者番号 60342812）で見る <ExternalLink size={13} aria-hidden="true" style="display:inline;vertical-align:-1px" /></a>
+        </p>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">共同研究・連携先</h2>
+        <dl class="pf-dl">
+          {PARTNERS.map((p) => (
+            <div><dt>{p.name}</dt><dd>{p.role}</dd></div>
+          ))}
+        </dl>
+      </section>
+
+      <section class="lab-section" data-reveal>
+        <h2 class="lab-section__title">読みもの</h2>
+        <p><a href="/lab-takeshima-column" class="pf-link">教員コラム「失敗が消えない時代に、どう育つか」 →</a></p>
+      </section>
+    </div>
+  </div>
+</div>
