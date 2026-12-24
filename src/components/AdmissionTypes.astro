@@ -50,6 +50,18 @@ const METHODS: Method[] = [
 
 const SEASONS = ['秋', '12月', '1月', '2〜3月']
 
+// 説明が揃うまで非表示にする項目（揃ったら true に戻す）
+const SHOW_SEASONS = false // 各方式がどの時期にあたるか未確認
+const SHOW_VOICES = false
+const SHOW_TEACHER = false
+const SHOW_PARENT_TYPE = false // 併願と専願の違い
+
+// 説明のある方式だけカードにする
+const VISIBLE = METHODS.filter((m) => m.oneLine || m.fit || m.examined || m.prepare)
+const GROUPS_SHOWN = new Set<string>(VISIBLE.map((m) => m.group))
+// 診断は、結果の4グループすべてにカードがあるときだけ表示する
+const QUIZ_READY = ['sogo', 'suisen', 'ippan', 'kyotsu'].every((g) => GROUPS_SHOWN.has(g))
+
 const EXAM: Record<string, string> = {
   'ippan-sa': '2科目（マークシート）',
   'ippan-bc': '国語または英語の1科目（記述式）',
@@ -57,7 +69,7 @@ const EXAM: Record<string, string> = {
 }
 // 比較表。確認済みのセルだけ文字を入れ、それ以外は null（「準備中」表示）
 const TABLE: { id: string; name: string; timing: string | null; type: string | null; exam: string | null; tokutai: string | null }[] = [
-  ...METHODS.map((m) => ({
+  ...VISIBLE.map((m) => ({
     id: m.id,
     name: m.name,
     timing: null,
@@ -98,7 +110,7 @@ const VOICES = ['総合型選抜で入学', '学校推薦型選抜（指定校�
       <p class="atp-meta">最終更新：{UPDATED}</p>
       <p class="atp-note">日程・出願期間・検定料・募集人員は、このページには載せていません。詳細は募集要項で確認してください。</p>
       <div class="atp-jump atp-noprint">
-        <a href="#for-student" class="button" data-ga-click="types_jump_student">受験生の方</a>
+        <a href={QUIZ_READY ? '#for-student' : '#methods'} class="button" data-ga-click="types_jump_student">受験生の方</a>
         <a href="#for-parent" class="button button--outline" data-ga-click="types_jump_parent">保護者の方</a>
         <a href="#for-teacher" class="button button--outline" data-ga-click="types_jump_teacher">高校の先生方</a>
       </div>
@@ -106,7 +118,7 @@ const VOICES = ['総合型選抜で入学', '学校推薦型選抜（指定校�
 
     <div class="lab-page__content">
 
-      <section class="lab-section atp-section atp-noprint" id="for-student">
+      {QUIZ_READY && <section class="lab-section atp-section atp-noprint" id="for-student">
         <h2 class="lab-section__title">3問の簡単な診断</h2>
         <p class="lab-section__body">はい・いいえで答えると、見てみるとよい方式をお知らせします。目安なので、最終的には募集要項で確認してください。</p>
         <!-- TODO: 竹嶋確認 診断の質問文と、結果の対応（仮置き） -->
@@ -124,32 +136,26 @@ const VOICES = ['総合型選抜で入学', '学校推薦型選抜（指定校�
             <p class="atq__result" role="status" aria-live="polite" hidden></p>
           </form>
         </div>
-      </section>
+      </section>}
 
       <section class="lab-section atp-section atp-print" id="methods">
-        <h2 class="lab-section__title">時期順の入試方式</h2>
-        <ol class="atp-seasons atp-noprint" aria-label="受験の時期の流れ">
-          {SEASONS.map((s) => <li>{s}</li>)}
-        </ol>
-        <!-- TODO: 竹嶋確認 各方式が上のどの時期にあたるか（確認できるまで割り当てない） -->
-        <p class="adm-todo atp-noprint">各方式の時期の目安は準備中です。</p>
+        <h2 class="lab-section__title">入試方式</h2>
+        {SHOW_SEASONS && (
+          <ol class="atp-seasons atp-noprint" aria-label="受験の時期の流れ">
+            {SEASONS.map((s) => <li>{s}</li>)}
+          </ol>
+        )}
+        <!-- TODO: 竹嶋確認 各方式が秋・12月・1月・2〜3月のどの時期にあたるか（確認できたら SHOW_SEASONS を true に） -->
 
         <div class="atp-cards">
-          {METHODS.map((m) => (
+          {VISIBLE.map((m) => (
             <article class="atp-card" id={`m-${m.id}`} data-method={m.id} data-group={m.group}>
               <h3>{m.name}</h3>
-              <p class="atp-card__one">{m.oneLine ?? '準備中'}</p>
+              {m.oneLine && <p class="atp-card__one">{m.oneLine}</p>}
               <dl>
-                <dt>こんな人に向いている</dt>
-                <dd>
-                  {m.fit
-                    ? <ul>{m.fit.slice(0, 3).map((f) => <li>{f}</li>)}</ul>
-                    : '準備中'}
-                </dd>
-                <dt>試験で見られること</dt>
-                <dd>{m.examined ?? '準備中'}</dd>
-                <dt>今から準備できること</dt>
-                <dd>{m.prepare ?? '準備中'}</dd>
+                {m.fit && (<><dt>こんな人に向いている</dt><dd><ul>{m.fit.slice(0, 3).map((f) => <li>{f}</li>)}</ul></dd></>)}
+                {m.examined && (<><dt>試験で見られること</dt><dd>{m.examined}</dd></>)}
+                {m.prepare && (<><dt>今から準備できること</dt><dd>{m.prepare}</dd></>)}
               </dl>
               <a href={m.href} class="atp-card__link atp-noprint" target="_blank" rel="noopener noreferrer" data-ga-click={`types_official_${m.id}`}>
                 公式ページで見る <ChevronRight size={14} aria-hidden="true" />
@@ -169,13 +175,12 @@ const VOICES = ['総合型選抜で入学', '学校推薦型選抜（指定校�
       <section class="lab-section atp-section atp-print" id="for-teacher">
         <h2 class="lab-section__title">方式の比較表</h2>
         <p class="lab-section__body atp-noprint">高校の先生方が、方式を見比べるための表です。確認できた項目から順に入れていきます。</p>
-        <!-- TODO: 竹嶋確認 比較表の「準備中」のセル -->
+        <!-- TODO: 竹嶋確認 比較表の「—」のセルと、非表示にしている方式の行・時期の目安の列 -->
         <div class="atp-table-wrap">
           <table class="atp-table">
             <thead>
               <tr>
                 <th scope="col">方式</th>
-                <th scope="col">時期の目安</th>
                 <th scope="col">専願・併願</th>
                 <th scope="col">主な選考内容</th>
                 <th scope="col">特待生選抜の対象</th>
@@ -185,15 +190,15 @@ const VOICES = ['総合型選抜で入学', '学校推薦型選抜（指定校�
               {TABLE.map((r) => (
                 <tr>
                   <th scope="row">{r.name}</th>
-                  <td data-label="時期の目安">{r.timing ?? '準備中'}</td>
-                  <td data-label="専願・併願">{r.type ?? '準備中'}</td>
-                  <td data-label="主な選考内容">{r.exam ?? '準備中'}</td>
-                  <td data-label="特待生選抜の対象">{r.tokutai ?? '準備中'}</td>
+                  <td data-label="専願・併願">{r.type ?? '—'}</td>
+                  <td data-label="主な選考内容">{r.exam ?? '—'}</td>
+                  <td data-label="特待生選抜の対象">{r.tokutai ?? '—'}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+        <p class="atp-note">「—」の項目は、募集要項で確認してください。</p>
         <p class="atp-print-actions atp-noprint">
           <button type="button" class="button button--outline" data-atp-print data-ga-click="types_print">
             <Printer size={16} aria-hidden="true" /> 印刷する
@@ -203,12 +208,14 @@ const VOICES = ['総合型選抜で入学', '学校推薦型選抜（指定校�
 
       <section class="lab-section atp-section atp-noprint" id="for-parent">
         <h2 class="lab-section__title">保護者の方へ</h2>
-        <div class="atp-cards atp-cards--3">
-          <div class="adm-card">
-            <h3>併願と専願の違い</h3>
-            <!-- TODO: 竹嶋確認 併願と専願の説明（方式ごとの扱い） -->
-            <p class="adm-todo">準備中</p>
-          </div>
+        <div class="atp-cards atp-cards--2">
+          {SHOW_PARENT_TYPE && (
+            <div class="adm-card">
+              <h3>併願と専願の違い</h3>
+              <!-- TODO: 竹嶋確認 併願と専願の説明（方式ごとの扱い） -->
+              <p class="adm-todo">準備中</p>
+            </div>
+          )}
           <div class="adm-card">
             <h3>同時出願割引</h3>
             <p>2科目型とベスト1型を一緒に出すと、ベスト1型は無料です。S日程とA日程など、2つ目の日程からは検定料が下がります。共通テスト利用は、検定料無料です。</p>
@@ -222,11 +229,10 @@ const VOICES = ['総合型選抜で入学', '学校推薦型選抜（指定校�
           </div>
         </div>
         <p><a href={OFFICIAL_LINKS.guidelinesGeneral2027} class="adm-textlink" target="_blank" rel="noopener noreferrer" data-ga-click="types_guidelines_parent">学生募集要項（一般選抜・PDF）→</a></p>
-        <!-- TODO: 竹嶋確認 学費・奨学金の公式ページURL -->
-        <p class="adm-todo">学費・奨学金の公式ページへのリンクは準備中です。</p>
+        <!-- TODO: 竹嶋確認 学費・奨学金の公式ページURL（確認できたらリンクを追加） -->
       </section>
 
-      <section class="lab-section atp-section atp-noprint">
+      {SHOW_VOICES && <section class="lab-section atp-section atp-noprint">
         <h2 class="lab-section__title">在学生の声（入試方式別）</h2>
         <div class="adm-voices">
           {VOICES.map((v) => (
@@ -237,9 +243,9 @@ const VOICES = ['総合型選抜で入学', '学校推薦型選抜（指定校�
             </div>
           ))}
         </div>
-      </section>
+      </section>}
 
-      <section class="lab-section atp-section atp-noprint">
+      {SHOW_TEACHER && <section class="lab-section atp-section atp-noprint">
         <h2 class="lab-section__title">高校の先生方へ</h2>
         <div class="adm-faq">
           {TEACHER_QS.map((q) => (
@@ -257,7 +263,7 @@ const VOICES = ['総合型選抜で入学', '学校推薦型選抜（指定校�
         </div>
         <!-- TODO: 竹嶋確認 入試課の公式ページURL -->
         <p class="adm-todo" style="margin-top: 12px;">入試課へのお問い合わせ先は準備中です。</p>
-      </section>
+      </section>}
 
       <section class="lab-section atp-section atp-noprint">
         <div class="sn-cta-banner">
