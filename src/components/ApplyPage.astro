@@ -93,27 +93,19 @@ const SEMINARS = [
         <div class="adm-cards">
           {SEMINARS.map((s) => (
             <div class="adm-card">
-              <!-- TODO: 竹嶋確認 「{s.title}」の写真 -->
-              <div class="adm-photo" role="img" aria-label="写真準備中">写真準備中</div>
+              <!-- TODO: 竹嶋確認 ゼミ研究例の写真（用意できたら adm-photo の枠を戻す） -->
               <h3>{s.title}</h3>
               <p>{s.body}</p>
               {s.href
                 ? <a href={s.href} class="adm-textlink">くわしく読む →</a>
-                : <span class="adm-todo">紹介ページ準備中<!-- TODO: 竹嶋確認 桑の葉あんぱんの紹介ページ・リンク先 --></span>}
+                : null}
+              <!-- TODO: 竹嶋確認 桑の葉あんぱんの紹介ページ・リンク先（できたら SEMINARS の href に追加） -->
             </div>
           ))}
         </div>
       </section>
 
-      <section class="lab-section" data-reveal>
-        <h2 class="lab-section__title">似た学科との違い</h2>
-        <p class="lab-section__body">
-          同じ人間生活学部には、健康栄養学科・食品開発学科があります。学科ごとの違いは、今後くわしい比較ページにまとめる予定です。
-        </p>
-        <!-- TODO: 竹嶋確認 健康栄養学科・食品開発学科との違い（簡易版） -->
-        <p class="adm-todo">3学科の違い（準備中）</p>
-      </section>
-
+      {/* TODO: 竹嶋確認 「似た学科との違い」（健康栄養学科・食品開発学科）。内容が揃ったらこのセクションを戻す */}
       <section class="lab-section" data-reveal>
         <h2 class="lab-section__title">出願前の相談</h2>
         <p class="lab-section__body">
