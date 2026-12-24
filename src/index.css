@@ -6859,3 +6859,11 @@ html.js [data-reveal].is-visible {
 .pf-dl > div { padding: 12px 16px; background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 12px; }
 .pf-dl dt { font-size: 0.8rem; font-weight: 700; color: var(--terracotta-dark); margin-bottom: 4px; }
 .pf-dl dd { margin: 0; font-size: 0.9rem; line-height: 1.8; }
+.adm-message p { line-height: 2; margin-bottom: 1em; }
+.adm-message p:last-child { margin-bottom: 0; }
+.adm-message .adm-message__sign { text-align: right; font-weight: 500; margin-top: 1.5em; }
+.adm-table--timetable { min-width: 640px; font-size: 0.8rem; }
+.adm-table--timetable th[scope="row"] small { display: block; font-weight: 400; color: var(--stone); font-size: 0.7rem; }
+.adm-table--timetable { table-layout: fixed; min-width: 720px; }
+.adm-table--timetable th[scope="row"] { width: 84px; }
+.adm-table--timetable td { word-break: keep-all; overflow-wrap: anywhere; }
