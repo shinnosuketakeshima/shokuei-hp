@@ -1,0 +1,314 @@
+---
+import { ArrowLeft, ChevronRight, Printer } from '@lucide/astro'
+import { OFFICIAL_LINKS } from '../data/officialLinks.js'
+
+const UPDATED = '2026年12月24日'
+
+// TODO: 竹嶋確認 各方式の公式ページURL（現在は入試情報トップを共通で使用）
+// group は診断の結果表示用。説明が未確認の項目は null（画面には「準備中」と表示）
+type Method = {
+  id: string
+  group: 'sogo' | 'suisen' | 'tokutai' | 'ippan' | 'kyotsu'
+  name: string
+  oneLine: string | null
+  fit: string[] | null
+  examined: string | null
+  prepare: string | null
+  href: string
+  guideline?: boolean
+}
+const T = OFFICIAL_LINKS.admission
+const METHODS: Method[] = [
+  { id: 'sogo1', group: 'sogo', name: '総合型選抜 Ⅰ期', oneLine: null, fit: null, examined: null, prepare: null, href: T },
+  { id: 'sogo2', group: 'sogo', name: '総合型選抜 Ⅱ期', oneLine: null, fit: null, examined: null, prepare: null, href: T },
+  { id: 'sogo3', group: 'sogo', name: '総合型選抜 Ⅲ期', oneLine: null, fit: null, examined: null, prepare: null, href: T },
+  { id: 'shitei', group: 'suisen', name: '学校推薦型選抜（指定校）', oneLine: null, fit: null, examined: null, prepare: null, href: T },
+  { id: 'family', group: 'suisen', name: '学校推薦型選抜（ファミリー）', oneLine: null, fit: null, examined: null, prepare: null, href: T },
+  { id: 'tokutai', group: 'tokutai', name: '給付特待チャレンジ', oneLine: null, fit: null, examined: null, prepare: null, href: T },
+  {
+    id: 'ippan-sa', group: 'ippan', name: '一般選抜（S・A日程）',
+    oneLine: '必ず2科目を受けます。判定のしかたは、2科目型とベスト1型から選べます。',
+    fit: ['2科目の試験時間の配分を、自分で決めたい人', '得意科目の点数で判定してほしい人（ベスト1型）', 'S日程で、特待生の選考も受けたい人'],
+    examined: '国語・英語・数学・化学（化学基礎）・生物（生物基礎）・日本史（S日程のみ）から2科目を選びます。マークシート式です。2科目型は2科目の合計点、2科目ベスト1型は高いほうの1科目の点で判定します。A日程の英語は、英語外部試験のスコア換算も使えます。',
+    prepare: null, href: OFFICIAL_LINKS.admissionGeneral, guideline: true,
+  },
+  {
+    id: 'ippan-bc', group: 'ippan', name: '一般選抜（B・C日程）',
+    oneLine: '国語か英語、1科目だけで受けられます。',
+    fit: null,
+    examined: '国語または英語のどちらか1科目です。試験時間は60分で、記述式です。英語は外部試験を使う方式だけで、試験会場での英語の試験はありません。',
+    prepare: null, href: OFFICIAL_LINKS.admissionGeneral, guideline: true,
+  },
+  {
+    id: 'kyotsu', group: 'kyotsu', name: '大学入学共通テスト利用選抜（Ⅰ期・Ⅱ期・Ⅲ期）',
+    oneLine: '共通テストの成績で選考します。大学での個別試験はありません。',
+    fit: ['検定料無料で受けたい人', '3月まで実施されるので、他の受験と併願したい人'],
+    examined: '食物栄養学科は3教科です。理科は、物理基礎・化学基礎・生物基礎から2科目を選んで1教科とするか、「生物」「化学」から1科目を選びます。指定より多くの科目を受けた場合は、高得点の科目で判定します。',
+    prepare: null, href: OFFICIAL_LINKS.admissionCenter,
+  },
+]
+
+const SEASONS = ['秋', '12月', '1月', '2〜3月']
+
+const EXAM: Record<string, string> = {
+  'ippan-sa': '2科目（マークシート）',
+  'ippan-bc': '国語または英語の1科目（記述式）',
+  kyotsu: '共通テストの成績（個別試験なし）',
+}
+// 比較表。確認済みのセルだけ文字を入れ、それ以外は null（「準備中」表示）
+const TABLE: { id: string; name: string; timing: string | null; type: string | null; exam: string | null; tokutai: string | null }[] = [
+  ...METHODS.map((m) => ({
+    id: m.id,
+    name: m.name,
+    timing: null,
+    type: m.id === 'kyotsu' ? '併願可能' : null,
+    exam: EXAM[m.id] ?? null,
+    tokutai: m.id === 'ippan-sa' ? 'S日程が対象（受験者全員）' : null,
+  })),
+]
+
+// TODO: 竹嶋確認 質問文と判定の対応は仮置き
+const QUIZ = [
+  { q: '食物栄養学科が第一志望で、早めに進路を決めたい' },
+  { q: '学校の成績（評定）に自信がある' },
+  { q: '得意科目が1つはっきりしている' },
+]
+
+const TEACHER_QS = [
+  '指定校推薦の枠や条件は、どこで確認できますか？',
+  '併願で受験する生徒には、どの方式をすすめられますか？',
+  '管理栄養士をめざす生徒に、入学前に身につけておいてほしいことはありますか？',
+]
+const VOICES = ['総合型選抜で入学', '学校推薦型選抜（指定校）で入学', '一般選抜で入学']
+---
+
+<div class="lab-page atp">
+  <div class="container">
+
+    <div class="lab-page__header atp-print-head" data-reveal>
+      <a href="/apply" class="lab-page__back-link atp-noprint">
+        <ArrowLeft size={16} />
+        <span>これから出願する人へ に戻る</span>
+      </a>
+      <p class="lab-page__eyebrow">2027年度入試（2027年4月入学）</p>
+      <h1 class="lab-page__title">自分に合う<span style="color: var(--terracotta-dark);">入試方式</span>を見つけよう</h1>
+      <p class="lab-page__subtitle">
+        食物栄養学科には、得意なことや受験する時期に合わせて選べる入試があります。まずは自分に近いものを探してみてください。
+      </p>
+      <p class="atp-meta">最終更新：{UPDATED}</p>
+      <p class="atp-note">日程・出願期間・検定料・募集人員は、このページには載せていません。詳細は募集要項で確認してください。</p>
+      <div class="atp-jump atp-noprint">
+        <a href="#for-student" class="button" data-ga-click="types_jump_student">受験生の方</a>
+        <a href="#for-parent" class="button button--outline" data-ga-click="types_jump_parent">保護者の方</a>
+        <a href="#for-teacher" class="button button--outline" data-ga-click="types_jump_teacher">高校の先生方</a>
+      </div>
+    </div>
+
+    <div class="lab-page__content">
+
+      <section class="lab-section atp-section atp-noprint" id="for-student">
+        <h2 class="lab-section__title">3問の簡単な診断</h2>
+        <p class="lab-section__body">はい・いいえで答えると、見てみるとよい方式をお知らせします。目安なので、最終的には募集要項で確認してください。</p>
+        <!-- TODO: 竹嶋確認 診断の質問文と、結果の対応（仮置き） -->
+        <div class="atq" data-atq>
+          <p class="atq__nojs">JavaScript が使えない場合は、下の方式カードをすべてご覧ください。</p>
+          <form class="atq__form" novalidate>
+            {QUIZ.map((item, i) => (
+              <fieldset class="atq__q">
+                <legend>{i + 1}. {item.q}</legend>
+                <label><input type="radio" name={`q${i}`} value="yes" /> はい</label>
+                <label><input type="radio" name={`q${i}`} value="no" /> いいえ</label>
+              </fieldset>
+            ))}
+            <button type="submit" class="button">結果を見る</button>
+            <p class="atq__result" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="lab-section atp-section atp-print" id="methods">
+        <h2 class="lab-section__title">時期順の入試方式</h2>
+        <ol class="atp-seasons atp-noprint" aria-label="受験の時期の流れ">
+          {SEASONS.map((s) => <li>{s}</li>)}
+        </ol>
+        <!-- TODO: 竹嶋確認 各方式が上のどの時期にあたるか（確認できるまで割り当てない） -->
+        <p class="adm-todo atp-noprint">各方式の時期の目安は準備中です。</p>
+
+        <div class="atp-cards">
+          {METHODS.map((m) => (
+            <article class="atp-card" id={`m-${m.id}`} data-method={m.id} data-group={m.group}>
+              <h3>{m.name}</h3>
+              <p class="atp-card__one">{m.oneLine ?? '準備中'}</p>
+              <dl>
+                <dt>こんな人に向いている</dt>
+                <dd>
+                  {m.fit
+                    ? <ul>{m.fit.slice(0, 3).map((f) => <li>{f}</li>)}</ul>
+                    : '準備中'}
+                </dd>
+                <dt>試験で見られること</dt>
+                <dd>{m.examined ?? '準備中'}</dd>
+                <dt>今から準備できること</dt>
+                <dd>{m.prepare ?? '準備中'}</dd>
+              </dl>
+              <a href={m.href} class="atp-card__link atp-noprint" target="_blank" rel="noopener noreferrer" data-ga-click={`types_official_${m.id}`}>
+                公式ページで見る <ChevronRight size={14} aria-hidden="true" />
+              </a>
+              {m.guideline && (
+                <a href={OFFICIAL_LINKS.guidelinesGeneral2027} class="atp-card__link atp-noprint" target="_blank" rel="noopener noreferrer" data-ga-click={`types_guidelines_${m.id}`}>
+                  学生募集要項（PDF）<ChevronRight size={14} aria-hidden="true" />
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+        <!-- TODO: 竹嶋確認 総合型・学校推薦型・給付特待チャレンジの説明、一般選抜B・C日程の向いている人、全方式の「今から準備できること」 -->
+        <p class="atp-note">詳細は募集要項で確認してください。</p>
+      </section>
+
+      <section class="lab-section atp-section atp-print" id="for-teacher">
+        <h2 class="lab-section__title">方式の比較表</h2>
+        <p class="lab-section__body atp-noprint">高校の先生方が、方式を見比べるための表です。確認できた項目から順に入れていきます。</p>
+        <!-- TODO: 竹嶋確認 比較表の「準備中」のセル -->
+        <div class="atp-table-wrap">
+          <table class="atp-table">
+            <thead>
+              <tr>
+                <th scope="col">方式</th>
+                <th scope="col">時期の目安</th>
+                <th scope="col">専願・併願</th>
+                <th scope="col">主な選考内容</th>
+                <th scope="col">特待生選抜の対象</th>
+              </tr>
+            </thead>
+            <tbody>
+              {TABLE.map((r) => (
+                <tr>
+                  <th scope="row">{r.name}</th>
+                  <td data-label="時期の目安">{r.timing ?? '準備中'}</td>
+                  <td data-label="専願・併願">{r.type ?? '準備中'}</td>
+                  <td data-label="主な選考内容">{r.exam ?? '準備中'}</td>
+                  <td data-label="特待生選抜の対象">{r.tokutai ?? '準備中'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="atp-print-actions atp-noprint">
+          <button type="button" class="button button--outline" data-atp-print data-ga-click="types_print">
+            <Printer size={16} aria-hidden="true" /> 印刷する
+          </button>
+        </p>
+      </section>
+
+      <section class="lab-section atp-section atp-noprint" id="for-parent">
+        <h2 class="lab-section__title">保護者の方へ</h2>
+        <div class="atp-cards atp-cards--3">
+          <div class="adm-card">
+            <h3>併願と専願の違い</h3>
+            <!-- TODO: 竹嶋確認 併願と専願の説明（方式ごとの扱い） -->
+            <p class="adm-todo">準備中</p>
+          </div>
+          <div class="adm-card">
+            <h3>同時出願割引</h3>
+            <p>2科目型とベスト1型を一緒に出すと、ベスト1型は無料です。S日程とA日程など、2つ目の日程からは検定料が下がります。共通テスト利用は、検定料無料です。</p>
+            <p class="atp-note">ベスト1型だけの出願はできません。金額と条件は、募集要項（検定料・手数料の項）で確認してください。</p>
+          </div>
+          <div class="adm-card">
+            <h3>特待生制度</h3>
+            <p>一般選抜のS日程は、入学時学業特待生選抜を兼ねています。S日程を受けると、受験者全員が特待生の選考対象になります。</p>
+            <p>特待生の基準に届かなくても、合格点に達していれば、減免なしの一般合格です。学校推薦型・総合型で合格した人や、給付特待チャレンジを受けた人は、検定料無料でS日程を受けられます（出願は、入学手続をした同じ学科のみ）。</p>
+            <p class="atp-note">特待生に採用されても、入学を義務づけるものではありません。席次・得点率の条件は、募集要項で確認してください。</p>
+          </div>
+        </div>
+        <p><a href={OFFICIAL_LINKS.guidelinesGeneral2027} class="adm-textlink" target="_blank" rel="noopener noreferrer" data-ga-click="types_guidelines_parent">学生募集要項（一般選抜・PDF）→</a></p>
+        <!-- TODO: 竹嶋確認 学費・奨学金の公式ページURL -->
+        <p class="adm-todo">学費・奨学金の公式ページへのリンクは準備中です。</p>
+      </section>
+
+      <section class="lab-section atp-section atp-noprint">
+        <h2 class="lab-section__title">在学生の声（入試方式別）</h2>
+        <div class="adm-voices">
+          {VOICES.map((v) => (
+            <div class="adm-voice">
+              <!-- TODO: 竹嶋確認 在学生の声（入試方式別） -->
+              <p class="adm-voice__meta">{v}</p>
+              <p class="adm-todo">準備中</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="lab-section atp-section atp-noprint">
+        <h2 class="lab-section__title">高校の先生方へ</h2>
+        <div class="adm-faq">
+          {TEACHER_QS.map((q) => (
+            <details class="adm-faq__item">
+              <summary>{q}</summary>
+              <!-- TODO: 竹嶋確認 回答 -->
+              <p class="adm-todo">準備中</p>
+            </details>
+          ))}
+        </div>
+        <div class="adm-card" style="margin-top: 14px;">
+          <h3>高校教員対象説明会（5月28日）</h3>
+          <!-- TODO: 竹嶋確認 高校教員対象説明会の詳細（年・時間・会場・申込方法） -->
+          <p class="adm-todo">詳細は準備中です。</p>
+        </div>
+        <!-- TODO: 竹嶋確認 入試課の公式ページURL -->
+        <p class="adm-todo" style="margin-top: 12px;">入試課へのお問い合わせ先は準備中です。</p>
+      </section>
+
+      <section class="lab-section atp-section atp-noprint">
+        <div class="sn-cta-banner">
+          <p class="sn-cta-banner__eyebrow">十文字学園女子大学 食物栄養学科</p>
+          <h2 class="sn-cta-banner__title">迷ったら、まずは<br />キャンパスで話してみませんか。</h2>
+          <div class="sn-cta-banner__buttons">
+            <a href={OFFICIAL_LINKS.openCampus} target="_blank" rel="noopener noreferrer" class="sn-cta-btn sn-cta-btn--primary" data-ga-click="types_open_campus">
+              オープンキャンパス（次回 3月21日）
+              <ChevronRight size={16} aria-hidden="true" />
+            </a>
+            <a href={OFFICIAL_LINKS.request} target="_blank" rel="noopener noreferrer" class="sn-cta-btn sn-cta-btn--secondary" data-ga-click="types_request_material">
+              資料請求
+              <ChevronRight size={16} aria-hidden="true" />
+            </a>
+            <a href={OFFICIAL_LINKS.admission} target="_blank" rel="noopener noreferrer" class="sn-cta-btn sn-cta-btn--secondary" data-ga-click="types_admission_official">
+              十文字スタイルの入試ページ
+              <ChevronRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // 診断（仮置きの対応）：Q1=第一志望で早く決めたい／Q2=評定に自信／Q3=得意科目がある
+  const form = document.querySelector<HTMLFormElement>('[data-atq] .atq__form')
+  const resultEl = document.querySelector<HTMLElement>('[data-atq] .atq__result')
+  const GROUP_LABEL: Record<string, string> = { sogo: '総合型選抜', suisen: '学校推薦型選抜', ippan: '一般選抜', kyotsu: '大学入学共通テスト利用選抜' }
+  const pick = (a: string[]) => {
+    const [q1, q2, q3] = a
+    if (q1 === 'yes') return q2 === 'yes' ? 'suisen' : 'sogo'
+    return q3 === 'yes' ? 'ippan' : 'kyotsu'
+  }
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault()
+    const answers = [0, 1, 2].map((i) => form.querySelector<HTMLInputElement>(`input[name="q${i}"]:checked`)?.value ?? '')
+    if (answers.some((v) => !v)) {
+      if (resultEl) { resultEl.hidden = false; resultEl.textContent = '3つの質問すべてに答えてください。' }
+      return
+    }
+    const group = pick(answers)
+    document.querySelectorAll<HTMLElement>('.atp-card').forEach((c) => c.classList.toggle('is-recommended', c.dataset.group === group))
+    if (resultEl) { resultEl.hidden = false; resultEl.textContent = `「${GROUP_LABEL[group]}」を見てみてください。下のカードを強調しています。` }
+    const w = window as unknown as { gtag?: (...a: unknown[]) => void }
+    if (typeof w.gtag === 'function') {
+      w.gtag('event', 'click_cta', { event_category: 'CTA', event_label: `types_quiz_result_${group}`, page_path: location.pathname })
+    }
+    document.querySelector('.atp-card.is-recommended')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  })
+  document.querySelector('[data-atp-print]')?.addEventListener('click', () => window.print())
+</script>

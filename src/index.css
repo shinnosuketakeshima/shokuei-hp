@@ -6867,3 +6867,62 @@ html.js [data-reveal].is-visible {
 .adm-table--timetable { table-layout: fixed; min-width: 720px; }
 .adm-table--timetable th[scope="row"] { width: 84px; }
 .adm-table--timetable td { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* 入試方式の選び方（/admission-types） */
+.atp-meta { font-size: 0.8rem; color: var(--stone); margin-top: 8px; }
+.atp-note { font-size: 0.85rem; color: var(--stone); margin: 8px 0; }
+.atp-jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.atq__form { display: grid; gap: 12px; }
+.atq__nojs { font-size: 0.85rem; color: var(--stone); }
+html.js .atq__nojs { display: none; }
+html:not(.js) .atq__form { display: none; }
+.atq__q { border: 1px solid rgba(0,0,0,0.1); border-radius: 12px; padding: 12px 16px; background: #fff; }
+.atq__q legend { font-weight: 700; font-size: 0.95rem; padding: 0 6px; }
+.atq__q label { display: inline-flex; align-items: center; gap: 6px; margin-right: 20px; min-height: 44px; }
+.atq__result { font-weight: 700; color: var(--terracotta-dark); }
+.atp-seasons { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.atp-seasons li { position: relative; text-align: center; padding: 10px 4px; background: var(--cream); border: 1px solid rgba(0,0,0,0.08); font-weight: 700; font-size: 0.9rem; color: var(--terracotta-dark); }
+.atp-seasons li + li { border-left: 0; }
+.atp-seasons li:first-child { border-radius: 10px 0 0 10px; }
+.atp-seasons li:last-child { border-radius: 0 10px 10px 0; }
+.atp-cards { display: grid; gap: 14px; grid-template-columns: 1fr; margin: 16px 0; }
+@media (min-width: 720px) { .atp-cards { grid-template-columns: repeat(2, 1fr); } .atp-cards--3 { grid-template-columns: repeat(3, 1fr); } }
+.atp-card { background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 14px; padding: 18px; scroll-margin-top: 96px; }
+.atp-card.is-recommended { border: 2px solid var(--terracotta); box-shadow: 0 0 0 4px rgba(192,85,58,0.12); }
+.atp-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+.atp-card__one { font-size: 0.9rem; color: var(--stone); margin-bottom: 10px; }
+.atp-card dl { margin: 0; }
+.atp-card dt { font-size: 0.75rem; font-weight: 700; color: var(--terracotta-dark); margin-top: 8px; }
+.atp-card dd { margin: 2px 0 0; font-size: 0.9rem; line-height: 1.7; }
+.atp-card ul { margin: 0; padding-left: 1.2em; }
+.atp-card__link { display: inline-flex; align-items: center; gap: 2px; margin-top: 12px; min-height: 44px; color: var(--terracotta-dark); font-weight: 700; font-size: 0.9rem; text-decoration: underline; text-underline-offset: 3px; }
+.atp-table-wrap { margin: 12px 0; }
+.atp-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; background: #fff; }
+.atp-table th, .atp-table td { border: 1px solid rgba(0,0,0,0.1); padding: 8px 10px; text-align: left; vertical-align: top; }
+.atp-table thead th { background: var(--cream); }
+@media screen and (max-width: 719px) {
+  .atp-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .atp-table, .atp-table tbody, .atp-table tr, .atp-table th, .atp-table td { display: block; width: 100%; }
+  .atp-table tr { margin-bottom: 12px; border: 1px solid rgba(0,0,0,0.1); border-radius: 12px; overflow: hidden; }
+  .atp-table th[scope="row"] { background: var(--cream); border: 0; }
+  .atp-table td { border: 0; border-top: 1px solid rgba(0,0,0,0.06); display: flex; gap: 10px; }
+  .atp-table td::before { content: attr(data-label); flex: 0 0 8.5em; font-weight: 700; color: var(--terracotta-dark); font-size: 0.78rem; }
+}
+@media print {
+  @page { size: A4; margin: 12mm; }
+  .header, .footer, .apply-cta, .atp-noprint, .atp-section:not(.atp-print) { display: none !important; }
+  body, .lab-page { background: #fff !important; padding: 0 !important; }
+  .lab-page__header { padding: 0 0 8px !important; margin: 0 !important; }
+  .lab-page__title { font-size: 18pt !important; margin: 0 !important; }
+  .lab-page__subtitle { font-size: 9pt !important; }
+  .lab-section { padding: 6px 0 !important; margin: 0 !important; }
+  .lab-section__title { font-size: 12pt !important; margin-bottom: 6px !important; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .atp-cards { grid-template-columns: repeat(3, 1fr) !important; gap: 6px !important; margin: 6px 0 !important; }
+  .atp-card { padding: 6px 8px !important; border-radius: 0 !important; break-inside: avoid; font-size: 8pt; box-shadow: none !important; }
+  .atp-card h3 { font-size: 9pt !important; }
+  .atp-card dd, .atp-card__one { font-size: 7.5pt !important; line-height: 1.4 !important; }
+  .atp-table { font-size: 8pt; }
+  .atp-table th, .atp-table td { padding: 3px 5px; }
+  .atp-table tr { break-inside: avoid; }
+}

@@ -3,9 +3,9 @@ import { ChevronRight } from '@lucide/astro'
 import { OFFICIAL_LINKS } from '../data/officialLinks.js'
 
 const METHODS = [
-  { name: '一般選抜（2科目型）' },
-  { name: '一般選抜（ベスト1型）' },
-  { name: '共通テスト利用' },
+  { name: '一般選抜（2科目型）', fit: '2科目の合計点で判定します。2科目とも力を出したい人に。', href: OFFICIAL_LINKS.admissionGeneral },
+  { name: '一般選抜（ベスト1型）', fit: '2科目のうち、高いほうの1科目で判定します。得意科目がはっきりしている人に。2科目型と一緒に出願します。', href: OFFICIAL_LINKS.admissionGeneral },
+  { name: '共通テスト利用', fit: '共通テストの成績で選考し、大学での個別試験はありません。3月まで実施、検定料無料で併願できます。', href: OFFICIAL_LINKS.admissionCenter },
 ]
 
 const REASONS = [
@@ -54,7 +54,8 @@ const SEMINARS = [
         <p class="lab-section__body">
           日程・科目・出願期間は年度ごとに変わるため、ここには載せていません。各方式の最新情報は、大学公式の入試情報ページでご確認ください。
         </p>
-        <!-- TODO: 竹嶋確認 各方式の「こんな人に向いている」。方式ごとの個別ページURLがあれば差し替え（現在は入試情報トップ） -->
+        <p class="lab-section__body"><a href="/admission-types" class="adm-textlink" data-ga-click="apply_admission_types">入試方式の選び方（診断・比較表）を見る →</a></p>
+        <!-- 一般選抜・共通テスト利用の記述は、十文字スタイルの各入試ページ（2027年度）の記載にもとづく -->
         <div class="adm-table-wrap">
           <table class="adm-table">
             <thead>
@@ -64,8 +65,8 @@ const SEMINARS = [
               {METHODS.map((m) => (
                 <tr>
                   <th scope="row">{m.name}</th>
-                  <td><span class="adm-todo">準備中</span></td>
-                  <td><a href={OFFICIAL_LINKS.admission} target="_blank" rel="noopener noreferrer">入試情報 →</a></td>
+                  <td>{m.fit}</td>
+                  <td><a href={m.href} target="_blank" rel="noopener noreferrer">公式ページ →</a></td>
                 </tr>
               ))}
             </tbody>

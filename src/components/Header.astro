@@ -4,6 +4,15 @@ import { AUDIENCES } from '../data/audiences.js'
 
 const MENU_CATEGORIES = [
   {
+    label: '入試・出願',
+    sublabel: '受験を考えている方へ',
+    key: 'admission',
+    labs: [
+      { name: 'これから出願する人へ', note: '出願の全体像', href: '/apply', ga: 'nav_apply' },
+      { name: '入試方式の選び方', note: '診断・比較表', href: '/admission-types', ga: 'nav_admission_types' },
+    ],
+  },
+  {
     label: '特集',
     sublabel: 'コンテンツ・記事',
     key: 'feature',
@@ -63,7 +72,6 @@ const isHome = ['', '/', '/index'].includes(Astro.url.pathname.replace(/\.html$/
       </div>
 
       <a href="/labs" class="header__nav-link">研究室</a>
-      <a href="/apply" class="header__nav-link" data-ga-click="nav_apply">入試・出願</a>
 
       {MENU_CATEGORIES.map(cat => (
         <div class="header__cat-wrap" data-key={cat.key}>
@@ -80,7 +88,7 @@ const isHome = ['', '/', '/index'].includes(Astro.url.pathname.replace(/\.html$/
           <div class={`header__dropdown header__dropdown--${cat.key}`} aria-hidden="true">
             <p class="header__dropdown-eyebrow">{cat.sublabel}</p>
             {cat.labs.map(lab => (
-              <a href={lab.href} class="header__dropdown-item">
+              <a href={lab.href} class="header__dropdown-item" data-ga-click={lab.ga}>
                 <span class="header__dropdown-name">{lab.name}</span>
                 <span class="header__dropdown-note">{lab.note}</span>
               </a>
