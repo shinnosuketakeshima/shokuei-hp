@@ -3,6 +3,8 @@ import '../index.css'
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
 import ApplyCta from '../components/ApplyCta.astro'
+import MoreColumns from '../components/MoreColumns.astro'
+import { STATIC_NEWS } from '../newsData.js'
 import { PAGE_META, getKeywords } from '../data/pageMeta.js'
 import { buildPageJsonLd, buildBreadcrumbJsonLd } from '../lib/seo.js'
 
@@ -22,6 +24,7 @@ if (!meta) {
   )
 }
 
+const isColumn = STATIC_NEWS.some((n) => n.type === 'column' && n.href === pathname)
 const url = `${BASE_URL}${pathname}`
 const ogImage = `${BASE_URL}${meta.ogImage ?? '/og-image.jpg'}`
 const keywords = metaOverride ? null : getKeywords(pathname)
@@ -143,8 +146,9 @@ const orgJsonLd = {
     <Header />
     <main>
       <slot />
+      {isColumn && <MoreColumns current={pathname} />}
     </main>
-    {!noindex && <ApplyCta />}
+    {!noindex && <ApplyCta showApplyLink={isColumn} />}
     <Footer />
     <script>
       import '../scripts/reveal.js'

@@ -415,6 +415,12 @@ export function buildBreadcrumbJsonLd(pathname, title) {
       { name: '研究室一覧', url: 'https://shokuei-hp.web.app/#labs' },
       { name: pageLabel, url },
     ]
+  } else if (pathname.startsWith('/student-column-')) {
+    breadcrumbs = [
+      base,
+      { name: 'コラム一覧', url: 'https://shokuei-hp.web.app/columns' },
+      { name: pageLabel, url },
+    ]
   } else if (
     pathname.includes('column') ||
     pathname.includes('report') ||

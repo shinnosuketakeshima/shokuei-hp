@@ -1,6 +1,8 @@
 ---
 import { ChevronRight } from '@lucide/astro'
 import { OFFICIAL_LINKS } from '../data/officialLinks.js'
+
+const { showApplyLink = false } = Astro.props
 ---
 
 <section class="apply-cta" aria-labelledby="apply-cta-title">
@@ -30,6 +32,11 @@ import { OFFICIAL_LINKS } from '../data/officialLinks.js'
         <ChevronRight size={16} aria-hidden="true" />
       </a>
     </div>
+    {showApplyLink && (
+      <p class="apply-cta__sub">
+        <a href="/apply" data-ga-click="cta_apply">入試・出願の全体像を見る</a>
+      </p>
+    )}
     <p class="apply-cta__sub">
       <a href={OFFICIAL_LINKS.admission} target="_blank" rel="noopener noreferrer" data-ga-click="cta_admission">入試情報</a>
       <span aria-hidden="true">／</span>

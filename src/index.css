@@ -4977,6 +4977,9 @@
   background: var(--cream);
   border: 1px solid var(--terracotta-20);
 }
+/* コラム末尾は .lab-page の下余白の直後に置くため、白背景を続けて下だけ空ける */
+.more-columns { background: var(--white); padding-bottom: clamp(48px, 7vw, 72px); }
+.related-reading--columns { margin-top: 0; }
 .related-reading__heading {
   font-family: var(--font-serif);
   font-size: 14px;
