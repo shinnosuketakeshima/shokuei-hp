@@ -2,10 +2,10 @@
 import { ArrowLeft, ChevronRight, Printer } from '@lucide/astro'
 import { OFFICIAL_LINKS } from '../data/officialLinks.js'
 
-const UPDATED = '2026年12月24日'
+const UPDATED = '2026年12月26日'
 
-// TODO: 竹嶋確認 各方式の公式ページURL（現在は入試情報トップを共通で使用）
-// group は診断の結果表示用。説明が未確認の項目は null（画面には「準備中」と表示）
+// group は診断の結果表示用。説明が未確認の項目は null（表示しない）
+// 出典は公式の各入試ページ、2027年度の学生募集要項、入試ガイドブック2027（2026年12月26日確認）
 type Method = {
   id: string
   group: 'sogo' | 'suisen' | 'tokutai' | 'ippan' | 'kyotsu'
@@ -15,43 +15,67 @@ type Method = {
   examined: string | null
   prepare: string | null
   href: string
-  guideline?: boolean
+  guideline?: string
+  essays?: string
 }
-const T = OFFICIAL_LINKS.admission
 const METHODS: Method[] = [
-  { id: 'sogo1', group: 'sogo', name: '総合型選抜 Ⅰ期', oneLine: null, fit: null, examined: null, prepare: null, href: T },
-  { id: 'sogo2', group: 'sogo', name: '総合型選抜 Ⅱ期', oneLine: null, fit: null, examined: null, prepare: null, href: T },
-  { id: 'sogo3', group: 'sogo', name: '総合型選抜 Ⅲ期', oneLine: null, fit: null, examined: null, prepare: null, href: T },
-  { id: 'shitei', group: 'suisen', name: '学校推薦型選抜（指定校）', oneLine: null, fit: null, examined: null, prepare: null, href: T },
-  { id: 'family', group: 'suisen', name: '学校推薦型選抜（ファミリー）', oneLine: null, fit: null, examined: null, prepare: null, href: T },
-  { id: 'tokutai', group: 'tokutai', name: '給付特待チャレンジ', oneLine: null, fit: null, examined: null, prepare: null, href: T },
+  {
+    id: 'sogo', group: 'sogo', name: '総合型選抜（Ⅰ〜Ⅳ期）',
+    oneLine: '本学で学びたいという意欲を評価する入試です。Ⅰ期・Ⅲ期は専願、Ⅱ期は専願か併願を選べて、Ⅳ期は併願です。',
+    fit: ['本学の教育理念や教育内容に関心がある人', '明確な目的意識を持って、本学で学びたい人'],
+    examined: '小論文（60分、720字以上800字以内。食や栄養、健康に関する問題文の内容を自筆でまとめます）と、学科教員2名との個別面接があります。面接では、高校生活や志望理由書の内容のほか、栄養を学ぶために必要な計算力、生物や化学の基礎的な知識などを聞きます。配点は小論文40点、個別面接50点、志望理由書・調査書10点です。Ⅰ期だけは、総合型選抜体験会の成績と調査書で判定し、当日の試験がない方式にも出願できます。',
+    prepare: '食・栄養・健康についての文章を読み、自分の考えを書く練習をしましょう。化学基礎・生物基礎の教科書の内容と、濃度などの計算を復習し、志望理由書を準備します。',
+    href: OFFICIAL_LINKS.admissionAo, guideline: OFFICIAL_LINKS.guidelinesAo2027, essays: OFFICIAL_LINKS.admissionGuide2027,
+  },
+  {
+    id: 'suisen', group: 'suisen', name: '学校推薦型選抜（指定校制・十文字ファミリー入試）',
+    oneLine: '調査書、志望理由書、面接で総合的に評価します。専願の入試ですが、本学の総合型選抜と指定校制は、同じ学科に限って併願できます。',
+    fit: ['2027年3月に高校などを卒業見込みで、本学が第1志望の人', '出身学校長の推薦を受けて出願する人'],
+    examined: '指定校制は調査書、志望理由書、集団面接（20分程度、5〜6名程度）、十文字ファミリー入試は調査書、志望理由書、個別面接です。食物栄養学科の面接には、管理栄養士に関する質問が含まれます。指定校制の出願の基準は、高校の先生に確認してください。十文字ファミリー入試は、本学園を卒業または在学している方の3親等以内の親族が対象で、学習成績の状況の条件と「化学基礎」「生物基礎」の履修が必要です。実施はⅠ期のみで、Ⅱ期は指定校制だけです。',
+    prepare: '本学を選んだ理由、大学で学びたいこと、将来の進路を、自分の言葉で話せるように練習しましょう。管理栄養士についても調べておきます。',
+    href: OFFICIAL_LINKS.admissionRecommendation, guideline: OFFICIAL_LINKS.guidelinesRecommendation2027,
+  },
+  {
+    id: 'tokutai', group: 'tokutai', name: '給付特待チャレンジ入試',
+    oneLine: '12月に実施する特待生選抜の1つです。併願できます。',
+    fit: ['特待生（入学金や授業料の免除）をめざしたい人', '1月の一般選抜S日程とあわせて、特待生選抜に2回挑戦したい人'],
+    examined: '国語・英語・数学・化学・生物・日本史から2科目を受けます。マークシート式です。2科目型と2科目ベスト1型があり、同時に出願できます（ベスト1型だけの出願はできません）。特待生の基準に届かなくても、学科の合格基準点に達していれば、減免なしの一般合格です。受験者は、一般選抜S日程を検定料無料で受けられます。学校推薦型・総合型で合格した人も、入学手続をした同じ学科に限って受験できますが、この入試の検定料は必要です。',
+    prepare: '受ける2科目の基礎を固めましょう。',
+    href: OFFICIAL_LINKS.admissionChallenge, guideline: OFFICIAL_LINKS.guidelinesGeneral2027,
+  },
   {
     id: 'ippan-sa', group: 'ippan', name: '一般選抜（S・A日程）',
     oneLine: '必ず2科目を受けます。判定のしかたは、2科目型とベスト1型から選べます。',
     fit: ['2科目の試験時間の配分を、自分で決めたい人', '得意科目の点数で判定してほしい人（ベスト1型）', 'S日程で、特待生の選考も受けたい人'],
     examined: '国語・英語・数学・化学（化学基礎）・生物（生物基礎）・日本史（S日程のみ）から2科目を選びます。マークシート式です。2科目型は2科目の合計点、2科目ベスト1型は高いほうの1科目の点で判定します。A日程の英語は、英語外部試験のスコア換算も使えます。',
-    prepare: null, href: OFFICIAL_LINKS.admissionGeneral, guideline: true,
+    prepare: '受ける2科目の基礎を固めましょう。',
+    href: OFFICIAL_LINKS.admissionGeneral, guideline: OFFICIAL_LINKS.guidelinesGeneral2027,
   },
   {
     id: 'ippan-bc', group: 'ippan', name: '一般選抜（B・C日程）',
     oneLine: '国語か英語、1科目だけで受けられます。',
-    fit: null,
+    fit: ['国語か英語の1科目に絞って受けたい人', '文章を読んで、自分の考えを書くのが得意な人（記述式）', '英語の外部試験（英検など）のスコアを使いたい人'],
     examined: '国語または英語のどちらか1科目です。試験時間は60分で、記述式です。英語は外部試験を使う方式だけで、試験会場での英語の試験はありません。',
-    prepare: null, href: OFFICIAL_LINKS.admissionGeneral, guideline: true,
+    prepare: '文章を読み、自分の考えを書いて説明する練習をしましょう。',
+    href: OFFICIAL_LINKS.admissionGeneral, guideline: OFFICIAL_LINKS.guidelinesGeneral2027,
   },
   {
     id: 'kyotsu', group: 'kyotsu', name: '大学入学共通テスト利用選抜（Ⅰ期・Ⅱ期・Ⅲ期）',
     oneLine: '共通テストの成績で選考します。大学での個別試験はありません。',
     fit: ['検定料無料で受けたい人', '3月まで実施されるので、他の受験と併願したい人'],
     examined: '食物栄養学科は3教科です。理科は、物理基礎・化学基礎・生物基礎から2科目を選んで1教科とするか、「生物」「化学」から1科目を選びます。指定より多くの科目を受けた場合は、高得点の科目で判定します。',
-    prepare: null, href: OFFICIAL_LINKS.admissionCenter,
+    prepare: '大学入学共通テストの対策をしましょう。',
+    href: OFFICIAL_LINKS.admissionCenter,
   },
 ]
 
 const SEASONS = ['秋', '12月', '1月', '2〜3月']
 
 // 説明が揃うまで非表示にする項目（揃ったら true に戻す）
-const SHOW_SEASONS = false // 各方式がどの時期にあたるか未確認
+// TODO: 竹嶋確認 時期の目安の案（試験日の月から割り当て）。総合型Ⅰ・Ⅱ期と推薦Ⅰ期=秋／総合型Ⅲ期・推薦Ⅱ期・給付特待=12月／一般S=1月／一般A・B・C、総合型Ⅳ期=2〜3月／共通テスト利用は1月か2〜3月か未定
+const SHOW_SEASONS = false
+// TODO: 竹嶋確認 診断の質問文と結果の対応は仮置き（給付特待チャレンジは結果に含まれない）
+const SHOW_QUIZ = false
 const SHOW_VOICES = false
 const SHOW_TEACHER = false
 const SHOW_PARENT_TYPE = false // 併願と専願の違い
@@ -59,27 +83,20 @@ const SHOW_PARENT_TYPE = false // 併願と専願の違い
 // 説明のある方式だけカードにする
 const VISIBLE = METHODS.filter((m) => m.oneLine || m.fit || m.examined || m.prepare)
 const GROUPS_SHOWN = new Set<string>(VISIBLE.map((m) => m.group))
-// 診断は、結果の4グループすべてにカードがあるときだけ表示する
-const QUIZ_READY = ['sogo', 'suisen', 'ippan', 'kyotsu'].every((g) => GROUPS_SHOWN.has(g))
+// 診断は、確認が済んでいて、結果の4グループすべてにカードがあるときだけ表示する
+const QUIZ_READY = SHOW_QUIZ && ['sogo', 'suisen', 'ippan', 'kyotsu'].every((g) => GROUPS_SHOWN.has(g))
 
-const EXAM: Record<string, string> = {
-  'ippan-sa': '2科目（マークシート）',
-  'ippan-bc': '国語または英語の1科目（記述式）',
-  kyotsu: '共通テストの成績（個別試験なし）',
+// 比較表
+const TABLE_CELLS: Record<string, { type: string; exam: string; tokutai: string }> = {
+  sogo: { type: 'Ⅰ期・Ⅲ期は専願、Ⅱ期は専願か併願を選択、Ⅳ期は併願', exam: '小論文＋個別面接＋調査書＋志望理由書（Ⅰ期は体験会成績利用方式もあり）', tokutai: '対象外（Ⅰ〜Ⅲ期の合格者はS日程を検定料無料で受験可）' },
+  suisen: { type: '専願', exam: '調査書＋志望理由書＋面接（指定校制は集団面接、ファミリー入試は個別面接）', tokutai: '対象外（合格者はS日程を検定料無料で受験可）' },
+  tokutai: { type: '併願', exam: '2科目（マークシート）', tokutai: '対象（受験者全員）' },
+  'ippan-sa': { type: '併願', exam: '2科目（マークシート）', tokutai: 'S日程が対象（受験者全員）' },
+  'ippan-bc': { type: '併願', exam: '国語または英語の1科目（記述式）', tokutai: '対象外' },
+  kyotsu: { type: '併願可能', exam: '共通テストの成績（個別試験なし）', tokutai: '対象外' },
 }
-// 比較表。確認済みのセルだけ文字を入れ、それ以外は null（「準備中」表示）
-const TABLE: { id: string; name: string; timing: string | null; type: string | null; exam: string | null; tokutai: string | null }[] = [
-  ...VISIBLE.map((m) => ({
-    id: m.id,
-    name: m.name,
-    timing: null,
-    type: m.id === 'kyotsu' ? '併願可能' : null,
-    exam: EXAM[m.id] ?? null,
-    tokutai: m.id === 'ippan-sa' ? 'S日程が対象（受験者全員）' : null,
-  })),
-]
+const TABLE = VISIBLE.map((m) => ({ id: m.id, name: m.name, ...TABLE_CELLS[m.id] }))
 
-// TODO: 竹嶋確認 質問文と判定の対応は仮置き
 const QUIZ = [
   { q: '食物栄養学科が第一志望で、早めに進路を決めたい' },
   { q: '学校の成績（評定）に自信がある' },
@@ -121,7 +138,7 @@ const VOICES = ['総合型選抜で入学', '学校推薦型選抜（指定校�
       {QUIZ_READY && <section class="lab-section atp-section atp-noprint" id="for-student">
         <h2 class="lab-section__title">3問の簡単な診断</h2>
         <p class="lab-section__body">はい・いいえで答えると、見てみるとよい方式をお知らせします。目安なので、最終的には募集要項で確認してください。</p>
-        <!-- TODO: 竹嶋確認 診断の質問文と、結果の対応（仮置き） -->
+        {/* TODO: 竹嶋確認 診断の質問文と、結果の対応（仮置き） */}
         <div class="atq" data-atq>
           <p class="atq__nojs">JavaScript が使えない場合は、下の方式カードをすべてご覧ください。</p>
           <form class="atq__form" novalidate>
@@ -145,7 +162,6 @@ const VOICES = ['総合型選抜で入学', '学校推薦型選抜（指定校�
             {SEASONS.map((s) => <li>{s}</li>)}
           </ol>
         )}
-        <!-- TODO: 竹嶋確認 各方式が秋・12月・1月・2〜3月のどの時期にあたるか（確認できたら SHOW_SEASONS を true に） -->
 
         <div class="atp-cards">
           {VISIBLE.map((m) => (
@@ -153,7 +169,7 @@ const VOICES = ['総合型選抜で入学', '学校推薦型選抜（指定校�
               <h3>{m.name}</h3>
               {m.oneLine && <p class="atp-card__one">{m.oneLine}</p>}
               <dl>
-                {m.fit && (<><dt>こんな人に向いている</dt><dd><ul>{m.fit.slice(0, 3).map((f) => <li>{f}</li>)}</ul></dd></>)}
+                {m.fit && (<><dt>こんな人に向いている</dt><dd><ul>{m.fit.map((f) => <li>{f}</li>)}</ul></dd></>)}
                 {m.examined && (<><dt>試験で見られること</dt><dd>{m.examined}</dd></>)}
                 {m.prepare && (<><dt>今から準備できること</dt><dd>{m.prepare}</dd></>)}
               </dl>
@@ -161,21 +177,25 @@ const VOICES = ['総合型選抜で入学', '学校推薦型選抜（指定校�
                 公式ページで見る <ChevronRight size={14} aria-hidden="true" />
               </a>
               {m.guideline && (
-                <a href={OFFICIAL_LINKS.guidelinesGeneral2027} class="atp-card__link atp-noprint" target="_blank" rel="noopener noreferrer" data-ga-click={`types_guidelines_${m.id}`}>
+                <a href={m.guideline} class="atp-card__link atp-noprint" target="_blank" rel="noopener noreferrer" data-ga-click={`types_guidelines_${m.id}`}>
                   学生募集要項（PDF）<ChevronRight size={14} aria-hidden="true" />
+                </a>
+              )}
+              {m.essays && (
+                <a href={m.essays} class="atp-card__link atp-noprint" target="_blank" rel="noopener noreferrer" data-ga-click={`types_guidebook_${m.id}`}>
+                  過去の小論文課題（入試ガイドブックPDF）<ChevronRight size={14} aria-hidden="true" />
                 </a>
               )}
             </article>
           ))}
         </div>
-        <!-- TODO: 竹嶋確認 総合型・学校推薦型・給付特待チャレンジの説明、一般選抜B・C日程の向いている人、全方式の「今から準備できること」 -->
+        <p class="atp-note">どの方式でも、オープンキャンパスに参加すると、大学や学科の学びを理解しやすくなります。</p>
         <p class="atp-note">詳細は募集要項で確認してください。</p>
       </section>
 
       <section class="lab-section atp-section atp-print" id="for-teacher">
         <h2 class="lab-section__title">方式の比較表</h2>
-        <p class="lab-section__body atp-noprint">高校の先生方が、方式を見比べるための表です。確認できた項目から順に入れていきます。</p>
-        <!-- TODO: 竹嶋確認 比較表の「—」のセルと、非表示にしている方式の行・時期の目安の列 -->
+        <p class="lab-section__body atp-noprint">高校の先生方が、方式を見比べるための表です。</p>
         <div class="atp-table-wrap">
           <table class="atp-table">
             <thead>
@@ -190,15 +210,14 @@ const VOICES = ['総合型選抜で入学', '学校推薦型選抜（指定校�
               {TABLE.map((r) => (
                 <tr>
                   <th scope="row">{r.name}</th>
-                  <td data-label="専願・併願">{r.type ?? '—'}</td>
-                  <td data-label="主な選考内容">{r.exam ?? '—'}</td>
-                  <td data-label="特待生選抜の対象">{r.tokutai ?? '—'}</td>
+                  <td data-label="専願・併願">{r.type}</td>
+                  <td data-label="主な選考内容">{r.exam}</td>
+                  <td data-label="特待生選抜の対象">{r.tokutai}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p class="atp-note">「—」の項目は、募集要項で確認してください。</p>
         <p class="atp-print-actions atp-noprint">
           <button type="button" class="button button--outline" data-atp-print data-ga-click="types_print">
             <Printer size={16} aria-hidden="true" /> 印刷する
@@ -212,7 +231,7 @@ const VOICES = ['総合型選抜で入学', '学校推薦型選抜（指定校�
           {SHOW_PARENT_TYPE && (
             <div class="adm-card">
               <h3>併願と専願の違い</h3>
-              <!-- TODO: 竹嶋確認 併願と専願の説明（方式ごとの扱い） -->
+              {/* TODO: 竹嶋確認 併願と専願の説明（方式ごとの扱い） */}
               <p class="adm-todo">準備中</p>
             </div>
           )}
@@ -224,12 +243,13 @@ const VOICES = ['総合型選抜で入学', '学校推薦型選抜（指定校�
           <div class="adm-card">
             <h3>特待生制度</h3>
             <p>一般選抜のS日程は、入学時学業特待生選抜を兼ねています。S日程を受けると、受験者全員が特待生の選考対象になります。</p>
-            <p>特待生の基準に届かなくても、合格点に達していれば、減免なしの一般合格です。学校推薦型・総合型で合格した人や、給付特待チャレンジを受けた人は、検定料無料でS日程を受けられます（出願は、入学手続をした同じ学科のみ）。</p>
+            <p>特待生の基準に届かなくても、合格点に達していれば、減免なしの一般合格です。学校推薦型、総合型（Ⅰ〜Ⅲ期）で合格した人や、給付特待チャレンジを受けた人は、検定料無料でS日程を受けられます（出願は、入学手続をした同じ学科のみ）。</p>
             <p class="atp-note">特待生に採用されても、入学を義務づけるものではありません。席次・得点率の条件は、募集要項で確認してください。</p>
           </div>
         </div>
         <p><a href={OFFICIAL_LINKS.guidelinesGeneral2027} class="adm-textlink" target="_blank" rel="noopener noreferrer" data-ga-click="types_guidelines_parent">学生募集要項（一般選抜・PDF）→</a></p>
-        <!-- TODO: 竹嶋確認 学費・奨学金の公式ページURL（確認できたらリンクを追加） -->
+        <p><a href={OFFICIAL_LINKS.tuition} class="adm-textlink" target="_blank" rel="noopener noreferrer" data-ga-click="types_tuition">学費について（公式）→</a></p>
+        <p><a href={OFFICIAL_LINKS.scholarship} class="adm-textlink" target="_blank" rel="noopener noreferrer" data-ga-click="types_scholarship">奨学金・修学支援制度について（公式）→</a></p>
       </section>
 
       {SHOW_VOICES && <section class="lab-section atp-section atp-noprint">
@@ -237,7 +257,7 @@ const VOICES = ['総合型選抜で入学', '学校推薦型選抜（指定校�
         <div class="adm-voices">
           {VOICES.map((v) => (
             <div class="adm-voice">
-              <!-- TODO: 竹嶋確認 在学生の声（入試方式別） -->
+              {/* TODO: 竹嶋確認 在学生の声（入試方式別） */}
               <p class="adm-voice__meta">{v}</p>
               <p class="adm-todo">準備中</p>
             </div>
@@ -251,17 +271,17 @@ const VOICES = ['総合型選抜で入学', '学校推薦型選抜（指定校�
           {TEACHER_QS.map((q) => (
             <details class="adm-faq__item">
               <summary>{q}</summary>
-              <!-- TODO: 竹嶋確認 回答 -->
+              {/* TODO: 竹嶋確認 回答 */}
               <p class="adm-todo">準備中</p>
             </details>
           ))}
         </div>
         <div class="adm-card" style="margin-top: 14px;">
           <h3>高校教員対象説明会（5月28日）</h3>
-          <!-- TODO: 竹嶋確認 高校教員対象説明会の詳細（年・時間・会場・申込方法） -->
+          {/* TODO: 竹嶋確認 高校教員対象説明会の詳細（年・時間・会場・申込方法） */}
           <p class="adm-todo">詳細は準備中です。</p>
         </div>
-        <!-- TODO: 竹嶋確認 入試課の公式ページURL -->
+        {/* TODO: 竹嶋確認 入試課の公式ページURL */}
         <p class="adm-todo" style="margin-top: 12px;">入試課へのお問い合わせ先は準備中です。</p>
       </section>}
 

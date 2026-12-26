@@ -54,8 +54,8 @@ const SEMINARS = [
         <p class="lab-section__body">
           日程・科目・出願期間は年度ごとに変わるため、ここには載せていません。各方式の最新情報は、大学公式の入試情報ページでご確認ください。
         </p>
-        <p class="lab-section__body"><a href="/admission-types" class="adm-textlink" data-ga-click="apply_admission_types">入試方式の選び方（診断・比較表）を見る →</a></p>
-        <!-- 一般選抜・共通テスト利用の記述は、十文字スタイルの各入試ページ（2027年度）の記載にもとづく -->
+        <p class="lab-section__body"><a href="/admission-types" class="adm-textlink" data-ga-click="apply_admission_types">入試方式の選び方（比較表）を見る →</a></p>
+        {/* 一般選抜・共通テスト利用の記述は、十文字スタイルの各入試ページ（2027年度）の記載にもとづく */}
         <div class="adm-table-wrap">
           <table class="adm-table">
             <thead>
@@ -76,7 +76,7 @@ const SEMINARS = [
 
       <section class="lab-section" data-reveal>
         <h2 class="lab-section__title">食物栄養学科を選ぶ理由</h2>
-        <!-- TODO: 竹嶋確認 各カードに載せる実績の数字（国家試験合格率・就職実績など） -->
+        {/* TODO: 竹嶋確認 各カードに載せる実績の数字（国家試験合格率・就職実績など） */}
         <div class="adm-cards">
           {REASONS.map((r, i) => (
             <div class="adm-card" data-reveal style={`--reveal-delay: ${i * 0.08}s`}>
@@ -93,13 +93,13 @@ const SEMINARS = [
         <div class="adm-cards">
           {SEMINARS.map((s) => (
             <div class="adm-card">
-              <!-- TODO: 竹嶋確認 ゼミ研究例の写真（用意できたら adm-photo の枠を戻す） -->
+              {/* TODO: 竹嶋確認 ゼミ研究例の写真（用意できたら adm-photo の枠を戻す） */}
               <h3>{s.title}</h3>
               <p>{s.body}</p>
               {s.href
                 ? <a href={s.href} class="adm-textlink">くわしく読む →</a>
                 : null}
-              <!-- TODO: 竹嶋確認 桑の葉あんぱんの紹介ページ・リンク先（できたら SEMINARS の href に追加） -->
+              {/* TODO: 竹嶋確認 桑の葉あんぱんの紹介ページ・リンク先（できたら SEMINARS の href に追加） */}
             </div>
           ))}
         </div>
