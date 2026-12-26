@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import StudentColumn10 from '../components/StudentColumn10.astro'
 ---
 
-{/* 公衆栄養担当教員の確認が済むまで、一覧・サイトマップ・検索に出さない限定公開。公開時は noindex を外し、newsData.js にエントリを戻す */}
-<BaseLayout noindex={true}>
+<BaseLayout>
   <StudentColumn10 />
 </BaseLayout>

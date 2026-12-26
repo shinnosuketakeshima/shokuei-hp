@@ -1,5 +1,15 @@
 export const STATIC_NEWS = [
   {
+    id: 'col10',
+    image: '/news/col10.webp',
+    date: '2026.12.22',
+    tag: '学生コラム',
+    type: 'column',
+    title: '保健センターと保健所、何がちがう？公衆栄養臨地実習報告会に行ってきました',
+    hook: '保健センター3施設・保健所3施設の実習で見えた、行政の管理栄養士の仕事。12人の報告を学生が紹介します。',
+    href: '/student-column-10',
+  },
+  {
     id: 'col9',
     image: '/news/col9.webp',
     date: '2026.12.19',
